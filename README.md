@@ -47,4 +47,4 @@ Use **Updates** to check GitHub, or turn on checks at startup. Downloads require
 
 The interface runs locally in Edge or your default browser. Your last folder is remembered on this PC. Update checks send no career data to GitHub. When reporting a problem, include the editor version, position, career stage and error message. Please leave saves and private details out of public issues.
 
-Independent community project. No affiliation with EA, the NHL or Faceoff. See [launcher integration and build instructions](FACEOFF.md) for the optional Faceoff handoff.
+Independent community project. No affiliation with EA or the NHL.
