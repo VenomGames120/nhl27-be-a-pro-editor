@@ -1,0 +1,62 @@
+name: Windows release
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: python -m pip install --only-binary=:all: -r requirements.txt
+      - run: python -B -m unittest discover -s tests -v
+      - run: python -B build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish NHL 27 Be a Pro Editor 1.0.0')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: dist
+      - name: Publish the initial release or stage a tagged update
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = (Get-ChildItem dist -File).FullName
+          if ($env:GITHUB_REF_TYPE -eq 'branch') {
+            $archive = 'NHL27-Be-a-Pro-Editor-1.0.0-windows.zip'
+            if (!(Test-Path "dist/$archive") -or !(Test-Path "dist/$archive.sha256")) { throw 'Missing release files' }
+            $expected = (Get-Content "dist/$archive.sha256").Split(' ')[0]
+            if ((Get-FileHash "dist/$archive").Hash -ne $expected) { throw 'Checksum mismatch' }
+            $notes = @'
+          **Windows 10/11 · 64-bit**
+
+          Download **NHL27-Be-a-Pro-Editor-1.0.0-windows.zip** under Assets. Extract the entire folder and open **NHL27-Be-a-Pro-Editor.exe**.
+
+          Save in NHL and return to the main menu before editing. Check the career date and slot, review your changes and use **Load** to open that slot in NHL.
+
+          Includes goalie and skater editing, relationship controls, ratings, X-Factors, draft pick swaps, lines, sliders and verified backups. See the [setup guide](https://github.com/VenomGames120/nhl27-be-a-pro-editor#readme) for limitations.
+          '@
+            gh release create v1.0.0 @files --target $env:GITHUB_SHA --repo $env:GITHUB_REPOSITORY --title 'NHL 27 Be a Pro Editor 1.0.0' --notes $notes --latest
+            exit $LASTEXITCODE
+          }
+          gh release create $env:GITHUB_REF_NAME @files --repo $env:GITHUB_REPOSITORY --draft --verify-tag --generate-notes

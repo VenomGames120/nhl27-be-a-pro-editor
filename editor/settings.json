@@ -1,0 +1,1255 @@
+{
+ "0": [
+  "SKILL_LEVEL",
+  {
+   "0": "Rookie Difficulty",
+   "1": "Semipro Difficulty",
+   "2": "Pro Difficulty",
+   "3": "Allstar Difficulty",
+   "4": "Superstar Difficulty"
+  }
+ ],
+ "1": [
+  "CAMERA_SETTING",
+  {
+   "0": "Action",
+   "1": "Ice",
+   "2": "Classic",
+   "3": "Overhead",
+   "4": "Broadcast",
+   "5": "True Broadcast",
+   "6": "True Broadcast Legacy",
+   "7": "Dynamic Camera Low",
+   "8": "Dynamic Camera Med",
+   "9": "Dynamic Camera High",
+   "10": "Former Custom 3"
+  }
+ ],
+ "3": [
+  "PERIOD_LENGTH",
+  {
+   "3": "3 Minutes",
+   "4": "4 Minutes",
+   "5": "5Minutes",
+   "6": "6 Minutes",
+   "7": "7 Minutes",
+   "8": "8 Minutes",
+   "9": "9 Minutes",
+   "10": "10Minutes",
+   "11": "11 Minutes",
+   "12": "12 Minutes",
+   "13": "13 Minutes",
+   "14": "14 Minutes",
+   "15": "15Minutes",
+   "16": "16 Minutes",
+   "17": "17 Minutes",
+   "18": "18 Minutes",
+   "19": "19 Minutes",
+   "20": "20Minutes"
+  }
+ ],
+ "4": [
+  "PLAYER_ADVANTAGE",
+  [
+   -7,
+   7,
+   1
+  ]
+ ],
+ "5": [
+  "GOALIE_ADVANTAGE",
+  [
+   -7,
+   7,
+   1
+  ]
+ ],
+ "6": [
+  "GOALIE_MODE",
+  {
+   "0": "Off",
+   "1": "On"
+  }
+ ],
+ "7": [
+  "HOME_LINECHANGES",
+  {
+   "0": "Off",
+   "1": "Manual",
+   "2": "Automatic Abbr"
+  }
+ ],
+ "9": [
+  "AWAY_LINECHANGES",
+  {
+   "0": "Off",
+   "1": "Manual",
+   "2": "Automatic Abbr"
+  }
+ ],
+ "11": [
+  "OFFSIDES",
+  {
+   "0": "Off",
+   "1": "On",
+   "2": "Delayed"
+  }
+ ],
+ "12": [
+  "ICING",
+  {
+   "0": "Off",
+   "1": "On",
+   "2": "Notouchicing",
+   "3": "Hybridicing"
+  }
+ ],
+ "14": [
+  "INJURIES",
+  {
+   "0": "Off",
+   "1": "On"
+  }
+ ],
+ "16": [
+  "ASST_COACH_EDIT_LINES",
+  {
+   "0": "Yes",
+   "1": "Minimal",
+   "2": "No"
+  }
+ ],
+ "17": [
+  "PENALTIES",
+  [
+   0,
+   4,
+   1
+  ]
+ ],
+ "18": [
+  "FIGHTING",
+  [
+   0,
+   2,
+   1
+  ]
+ ],
+ "19": [
+  "GAME_SPEED",
+  [
+   0,
+   6,
+   1
+  ]
+ ],
+ "20": [
+  "PUCK_CONTROL_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "21": [
+  "FIGHT_DIFFICULTY",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "22": [
+  "FATIGUE_EFFECT_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "23": [
+  "SPEED_BURST",
+  [
+   0,
+   6,
+   1
+  ]
+ ],
+ "24": [
+  "FATIGUE_RECOVERY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "25": [
+  "PLAYER_ACCELERATION_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "26": [
+  "HITTING_POWER_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "27": [
+  "HITTING_ASSISTANCE",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "28": [
+  "AGGRESSION_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "29": [
+  "POKE_ACCURACY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "30": [
+  "PASS_ASSIST",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "31": [
+  "PASS_SPEED_MAX",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "32": [
+  "SAUCER_PASS_SPEED",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "33": [
+  "PASS_INTERCEPTIONS_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "34": [
+  "AI_PASS_FREQ",
+  [
+   0,
+   6,
+   1
+  ]
+ ],
+ "35": [
+  "GOALIE_PASSING",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "36": [
+  "SHOT_ACCURACY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "37": [
+  "SHOT_POWER_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "38": [
+  "DUMP_SPEED",
+  [
+   0,
+   6,
+   1
+  ]
+ ],
+ "39": [
+  "DUMP_HEIGHT",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "40": [
+  "SOFT_DUMP_SPEED",
+  [
+   0,
+   6,
+   1
+  ]
+ ],
+ "41": [
+  "SOFT_DUMP_HEIGHT",
+  [
+   0,
+   6,
+   1
+  ]
+ ],
+ "42": [
+  "AI_DUMP_PUCK_FREQ",
+  [
+   0,
+   6,
+   1
+  ]
+ ],
+ "44": [
+  "HOOK_EFFECTIVENESS",
+  [
+   0,
+   6,
+   1
+  ]
+ ],
+ "45": [
+  "PENALTY_SHOT_FREQ",
+  [
+   0,
+   6,
+   1
+  ]
+ ],
+ "46": [
+  "GOALIE_COVER_PUCK_FREQ",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "80": [
+  "INJURIES_GAMEPLAY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "106": [
+  "BAP_BEHAVIOUR",
+  {
+   "0": "Bap Setting Behaviour Authentic",
+   "1": "Classic"
+  }
+ ],
+ "107": [
+  "BAP_CAMERA",
+  {
+   "0": "Bap Camera Low",
+   "1": "Bap Camera High",
+   "2": "Bap Camera New",
+   "3": "Action",
+   "4": "Ice",
+   "5": "Classic",
+   "6": "Overhead",
+   "7": "Broadcast",
+   "8": "True Broadcast",
+   "9": "True Broadcast Legacy",
+   "10": "Dynamic Camera Low",
+   "11": "Dynamic Camera Med",
+   "12": "Dynamic Camera High",
+   "13": "Former Custom 3"
+  }
+ ],
+ "108": [
+  "BAP_ENERGY_METER",
+  {
+   "0": "Always On",
+   "1": "Always Off",
+   "2": "Start End Shift"
+  }
+ ],
+ "142": [
+  "GOALIE_SCREEN_EFFECT_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "143": [
+  "GOALIE_SCREEN_EFFECT_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "144": [
+  "GOALIE_SAVE_REACTION_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "145": [
+  "GOALIE_SAVE_REACTION_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "148": [
+  "SHOT_POWER_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "149": [
+  "HITTING_POWER_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "150": [
+  "INJURIES_GAMEPLAY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "151": [
+  "SHOT_ACCURACY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "155": [
+  "PUCK_CONTROL_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "156": [
+  "FATIGUE_EFFECT_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "157": [
+  "FATIGUE_RECOVERY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "158": [
+  "PLAYER_ACCELERATION_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "159": [
+  "AGGRESSION_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "160": [
+  "POKE_ACCURACY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "161": [
+  "PASS_INTERCEPTIONS_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "162": [
+  "PASS_ACCURACY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "163": [
+  "PASS_ACCURACY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "164": [
+  "STICK_LIFT_EFFECTIVENESS_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "165": [
+  "STICK_LIFT_EFFECTIVENESS_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "167": [
+  "SLAPSHOT_POWER_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "168": [
+  "SLAPSHOT_ACCURACY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "169": [
+  "SLAPSHOT_POWER_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "170": [
+  "SLAPSHOT_ACCURACY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "171": [
+  "ONE_TIMER_ACCURACY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "172": [
+  "ONE_TIMER_ACCURACY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "173": [
+  "FACE_OFFS_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "178": [
+  "AI_DIFFICULTY_ADJUSTMENT",
+  [
+   0,
+   6,
+   1
+  ]
+ ],
+ "195": [
+  "PASS_RECEPTIONS_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "196": [
+  "PASS_RECEPTIONS_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "197": [
+  "GOALIE_CAMERA_SETTING",
+  {
+   "0": "Bap Camera Low",
+   "1": "Bap Camera High",
+   "2": "Bap Camera New",
+   "3": "Action",
+   "4": "Ice",
+   "5": "Classic",
+   "6": "Overhead",
+   "7": "Broadcast",
+   "8": "True Broadcast",
+   "9": "True Broadcast Legacy",
+   "10": "Dynamic Camera Low",
+   "11": "Dynamic Camera Med",
+   "12": "Dynamic Camera High",
+   "13": "Former Custom 3"
+  }
+ ],
+ "199": [
+  "CONTROLLER_AUTOGOALIECOVERS",
+  {
+   "0": "Manual",
+   "1": "Automatic Abbr"
+  }
+ ],
+ "200": [
+  "CONTROLLER_AUTOGOALIESWEEPS",
+  {
+   "0": "Off",
+   "1": "On"
+  }
+ ],
+ "218": [
+  "BAP_PENALIZE_SIMMING",
+  {
+   "0": "Off",
+   "1": "On"
+  }
+ ],
+ "247": [
+  "BAP_OFF_ICE_TRAINING_POP_UP",
+  {
+   "0": "Off",
+   "1": "On"
+  }
+ ],
+ "266": [
+  "BAP_WEEKLY_XP_GAINED_POP_UP",
+  {
+   "0": "Off",
+   "1": "On"
+  }
+ ],
+ "273": [
+  "CONTROLLER_GOALIE_PRECISION_MOTION",
+  {
+   "0": "Off",
+   "1": "On"
+  }
+ ],
+ "288": [
+  "PLAYER_SPEED_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "289": [
+  "PLAYER_SPEED_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "290": [
+  "PLAYER_AGILITY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "291": [
+  "PLAYER_AGILITY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "293": [
+  "HITTING_POWER_SIZE_EFFECT_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "294": [
+  "HITTING_POWER_SIZE_EFFECT_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "295": [
+  "HITTING_POWER_SPEED_EFFECT_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "296": [
+  "HITTING_POWER_SPEED_EFFECT_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "297": [
+  "HITTING_POWER_CHECKING_BALANCE_EFFECTS_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "298": [
+  "HITTING_POWER_CHECKING_BALANCE_EFFECTS_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "299": [
+  "HITTING_POWER_READINESS_EFFECT_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "300": [
+  "HITTING_POWER_READINESS_EFFECT_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "301": [
+  "TEAMMATE_COLLISIONS_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "302": [
+  "TEAMMATE_COLLISIONS_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "303": [
+  "POKE_RANGE_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "304": [
+  "POKE_RANGE_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "305": [
+  "POKE_POWER_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "306": [
+  "POKE_POWER_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "309": [
+  "STICK_HANDLING_PENALTY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "310": [
+  "STICK_HANDLING_PENALTY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "311": [
+  "DEKE_PENALTY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "312": [
+  "DEKE_PENALTY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "313": [
+  "SPIN_PENALTY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "314": [
+  "SPIN_PENALTY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "315": [
+  "SKATING_PENALTY_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "316": [
+  "SKATING_PENALTY_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "317": [
+  "PASS_RECEPTION_REACTION_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "318": [
+  "PASS_RECEPTION_REACTION_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "319": [
+  "PASS_RECEPTION_PUCK_CONTROL_EFFECT_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "320": [
+  "PASS_RECEPTION_PUCK_CONTROL_EFFECT_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "321": [
+  "PASS_RECEPTION_PUCK_SPEED_EFFECT_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "322": [
+  "PASS_RECEPTION_PUCK_SPEED_EFFECT_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "323": [
+  "PASS_RECEPTION_PICKUP_TYPE_EFFECT_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "324": [
+  "PASS_RECEPTION_PICKUP_TYPE_EFFECT_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "325": [
+  "PASS_RECEPTION_BOUNCE_SPIN_EFFECT_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "326": [
+  "PASS_RECEPTION_BOUNCE_SPIN_EFFECT_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "327": [
+  "TRIPPING_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "328": [
+  "TRIPPING_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "329": [
+  "SLASHING_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "330": [
+  "SLASHING_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "331": [
+  "ELBOWING_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "332": [
+  "ELBOWING_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "333": [
+  "HIGH_STICKING_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "334": [
+  "HIGH_STICKING_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "335": [
+  "CROSS_CHECKING_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "336": [
+  "CROSS_CHECKING_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "337": [
+  "BOARDING_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "338": [
+  "BOARDING_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "339": [
+  "CHARGING_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "340": [
+  "CHARGING_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "342": [
+  "GOALIE_CROSS_CREASE_REACTION_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "343": [
+  "GOALIE_CROSS_CREASE_REACTION_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "344": [
+  "GOALIE_DEFLECTION_REACTION_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "345": [
+  "GOALIE_DEFLECTION_REACTION_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "346": [
+  "GOALIE_SCREEN_PERSISTENCE_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "347": [
+  "GOALIE_SCREEN_PERSISTENCE_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "351": [
+  "PENALTY_DELAY_OF_GAME_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "352": [
+  "PENALTY_DELAY_OF_GAME_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "353": [
+  "PENALTY_HOLDING_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "354": [
+  "PENALTY_HOLDING_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "355": [
+  "PENALTY_HOOKING_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "356": [
+  "PENALTY_HOOKING_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "357": [
+  "PENALTY_INTERFERENCE_CPU",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "358": [
+  "PENALTY_INTERFERENCE_HUMAN",
+  [
+   0,
+   100,
+   1
+  ]
+ ],
+ "422": [
+  "SIM_SHOOTING_PERCENTAGE",
+  {
+   "0": "Low",
+   "1": "Medium",
+   "2": "High"
+  }
+ ],
+ "426": [
+  "BAP_DYNAMIC_SKILL_LEVEL",
+  {
+   "0": "Off",
+   "1": "On"
+  }
+ ],
+ "432": [
+  "SIM_ROOKIE_CLASS_QUALITY",
+  {
+   "0": "Low",
+   "1": "Medium",
+   "2": "High"
+  }
+ ],
+ "433": [
+  "SIM_ROOKIE_QUALITY",
+  {
+   "0": "Low",
+   "1": "Medium",
+   "2": "High"
+  }
+ ],
+ "434": [
+  "SIM_SHOT_FREQUENCY",
+  {
+   "0": "Low",
+   "1": "Medium",
+   "2": "High"
+  }
+ ],
+ "450": [
+  "CONTROLLER_GOALIE_TETHER",
+  {
+   "0": "On",
+   "1": "Off",
+   "2": "Only In Set"
+  }
+ ],
+ "451": [
+  "CONTROLLER_GOALIE_HUG_POST",
+  {
+   "0": "Auto",
+   "1": "Manual"
+  }
+ ]
+}

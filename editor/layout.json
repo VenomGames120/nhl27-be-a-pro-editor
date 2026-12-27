@@ -1,0 +1,680 @@
+{
+ "RGbs": [
+  "leagueteams",
+  504,
+  {
+   "bhQD": [
+    "cityname",
+    0,
+    320,
+    104
+   ],
+   "cXHn": [
+    "nickname",
+    0,
+    320,
+    2112
+   ],
+   "xsnn": [
+    "abbrname",
+    0,
+    96,
+    2432
+   ],
+   "vfEq": [
+    "index",
+    0,
+    8,
+    2552
+   ],
+   "AUsv": [
+    "teamname",
+    0,
+    320,
+    2824
+   ],
+   "mCXg": [
+    "teamid",
+    0,
+    10,
+    3629
+   ],
+   "xMjj": [
+    "league",
+    0,
+    6,
+    3682
+   ]
+  }
+ ],
+ "YQgr": [
+  "leaguerostertable",
+  20,
+  {
+   "iaAA": [
+    "pk4_1rd",
+    0,
+    1,
+    16
+   ],
+   "xsdA": [
+    "l2rw",
+    0,
+    1,
+    17
+   ],
+   "JykA": [
+    "s4",
+    0,
+    1,
+    18
+   ],
+   "dXSB": [
+    "team",
+    0,
+    10,
+    20
+   ],
+   "KVWB": [
+    "pk4_1lw",
+    0,
+    1,
+    30
+   ],
+   "tDvB": [
+    "l2ld",
+    0,
+    1,
+    33
+   ],
+   "NELC": [
+    "l3c",
+    0,
+    1,
+    34
+   ],
+   "dpTD": [
+    "pp_2c",
+    0,
+    1,
+    36
+   ],
+   "MLME": [
+    "pk4_2lw",
+    0,
+    1,
+    38
+   ],
+   "vmXE": [
+    "pk4_3c",
+    0,
+    1,
+    39
+   ],
+   "kkGF": [
+    "pk4_2rd",
+    0,
+    1,
+    41
+   ],
+   "rQdG": [
+    "pp_2lw",
+    0,
+    1,
+    45
+   ],
+   "nfvH": [
+    "pp_2rd",
+    0,
+    1,
+    48
+   ],
+   "TSQI": [
+    "pp_2ld",
+    0,
+    1,
+    50
+   ],
+   "YTkI": [
+    "l3lw",
+    0,
+    1,
+    52
+   ],
+   "yzmI": [
+    "g2",
+    0,
+    1,
+    53
+   ],
+   "PdGJ": [
+    "pp_2rw",
+    0,
+    1,
+    54
+   ],
+   "ccmJ": [
+    "l3rd",
+    0,
+    1,
+    55
+   ],
+   "dOQO": [
+    "l2rd",
+    0,
+    1,
+    60
+   ],
+   "ZhGP": [
+    "l2lw",
+    0,
+    1,
+    61
+   ],
+   "EfuP": [
+    "l2c",
+    0,
+    1,
+    62
+   ],
+   "spxS": [
+    "l3ld",
+    0,
+    1,
+    65
+   ],
+   "XSWT": [
+    "playerindex",
+    0,
+    14,
+    66
+   ],
+   "wGbT": [
+    "l3rw",
+    0,
+    1,
+    80
+   ],
+   "fGPW": [
+    "g1",
+    0,
+    1,
+    83
+   ],
+   "kZZW": [
+    "pk4_2ld",
+    0,
+    1,
+    84
+   ],
+   "RMUX": [
+    "s1",
+    0,
+    1,
+    86
+   ],
+   "XvAa": [
+    "l1lw",
+    0,
+    1,
+    90
+   ],
+   "NgRa": [
+    "pk4_1c",
+    0,
+    1,
+    92
+   ],
+   "pRpa": [
+    "pp_1rd",
+    0,
+    1,
+    94
+   ],
+   "bASb": [
+    "l1rd",
+    0,
+    1,
+    96
+   ],
+   "tefb": [
+    "pp_1lw",
+    0,
+    1,
+    97
+   ],
+   "injb": [
+    "pk4_1ld",
+    0,
+    1,
+    98
+   ],
+   "PKtc": [
+    "l1c",
+    0,
+    1,
+    99
+   ],
+   "lLjh": [
+    "pk4_3ld",
+    0,
+    1,
+    102
+   ],
+   "lyYi": [
+    "pk4_3rd",
+    0,
+    1,
+    104
+   ],
+   "hSZj": [
+    "rosterstatus",
+    0,
+    1,
+    106
+   ],
+   "Nxuj": [
+    "pk4_3lw",
+    0,
+    1,
+    107
+   ],
+   "mCcl": [
+    "captain",
+    0,
+    2,
+    110
+   ],
+   "CRxl": [
+    "l4c",
+    0,
+    1,
+    112
+   ],
+   "Bhxm": [
+    "l4rw",
+    0,
+    1,
+    114
+   ],
+   "RTAo": [
+    "pp_1rw",
+    0,
+    1,
+    115
+   ],
+   "OIYo": [
+    "pp_1c",
+    0,
+    1,
+    117
+   ],
+   "rNpo": [
+    "l1ld",
+    0,
+    1,
+    118
+   ],
+   "VUOp": [
+    "l4lw",
+    0,
+    1,
+    119
+   ],
+   "VcSp": [
+    "pp_1ld",
+    0,
+    1,
+    121
+   ],
+   "vifp": [
+    "l1rw",
+    0,
+    1,
+    122
+   ],
+   "UVxp": [
+    "s2",
+    0,
+    1,
+    123
+   ],
+   "QgFs": [
+    "playerstyle",
+    0,
+    4,
+    126
+   ],
+   "sVRt": [
+    "jersey",
+    0,
+    7,
+    131
+   ],
+   "mxmt": [
+    "pk4_2c",
+    0,
+    1,
+    138
+   ],
+   "SxAu": [
+    "s5",
+    0,
+    1,
+    139
+   ],
+   "vOBv": [
+    "s3",
+    0,
+    1,
+    142
+   ]
+  }
+ ],
+ "JbDs": [
+  "leaguedraftpick",
+  8,
+  {
+   "qFnd": [
+    "year",
+    0,
+    8,
+    0
+   ],
+   "XSWT": [
+    "playerindex",
+    -1,
+    14,
+    8
+   ],
+   "KWpX": [
+    "round",
+    0,
+    3,
+    33
+   ],
+   "Uwdb": [
+    "owner",
+    -1,
+    6,
+    36
+   ],
+   "oCey": [
+    "pickoverall",
+    0,
+    9,
+    48
+   ]
+  }
+ ],
+ "JUfQ": [
+  "leagueteamstrategies",
+  64,
+  {
+   "GcXB": [
+    "forward1_bias4",
+    0,
+    4,
+    10
+   ],
+   "IYiC": [
+    "forward1_bias3",
+    0,
+    4,
+    22
+   ],
+   "OfpD": [
+    "defense1_bias4",
+    0,
+    4,
+    28
+   ],
+   "QUDF": [
+    "forward3_bias2",
+    0,
+    4,
+    40
+   ],
+   "ZWQF": [
+    "defense3_bias1",
+    0,
+    4,
+    50
+   ],
+   "KYqG": [
+    "forward3_bias5",
+    0,
+    4,
+    58
+   ],
+   "AjsI": [
+    "defense1_bias3",
+    0,
+    4,
+    70
+   ],
+   "FrOJ": [
+    "defense2_bias3",
+    0,
+    4,
+    74
+   ],
+   "RctJ": [
+    "defense1_bias5",
+    0,
+    4,
+    78
+   ],
+   "CaPK": [
+    "forward1_bias1",
+    0,
+    4,
+    82
+   ],
+   "LocO": [
+    "defense1_bias2",
+    0,
+    4,
+    109
+   ],
+   "aaxO": [
+    "forward4_bias6",
+    0,
+    4,
+    115
+   ],
+   "TypP": [
+    "forward2_bias1",
+    0,
+    4,
+    128
+   ],
+   "PPzP": [
+    "forward3_bias3",
+    0,
+    4,
+    132
+   ],
+   "KhBQ": [
+    "defense1_bias1",
+    0,
+    4,
+    136
+   ],
+   "VuwU": [
+    "forward2_bias6",
+    0,
+    4,
+    179
+   ],
+   "YmCV": [
+    "forward1_bias6",
+    0,
+    4,
+    185
+   ],
+   "HUJV": [
+    "defense3_bias3",
+    0,
+    4,
+    189
+   ],
+   "QVwX": [
+    "defense1_bias6",
+    0,
+    4,
+    205
+   ],
+   "BbGY": [
+    "forward3_bias4",
+    0,
+    4,
+    209
+   ],
+   "cCAZ": [
+    "forward4_bias1",
+    0,
+    4,
+    217
+   ],
+   "JIYa": [
+    "defense3_bias4",
+    0,
+    4,
+    229
+   ],
+   "IPNb": [
+    "defense3_bias2",
+    0,
+    4,
+    233
+   ],
+   "rARc": [
+    "forward2_bias4",
+    0,
+    4,
+    241
+   ],
+   "asrd": [
+    "trap_forecheck_bias",
+    0,
+    3,
+    250
+   ],
+   "SLIg": [
+    "defense3_bias5",
+    0,
+    4,
+    272
+   ],
+   "NMIj": [
+    "forward2_bias3",
+    0,
+    4,
+    317
+   ],
+   "Jfbj": [
+    "forward1_bias5",
+    0,
+    4,
+    328
+   ],
+   "ZLFn": [
+    "forward4_bias2",
+    0,
+    4,
+    348
+   ],
+   "bFXp": [
+    "defense2_bias1",
+    0,
+    4,
+    360
+   ],
+   "YDBq": [
+    "forward2_bias5",
+    0,
+    4,
+    364
+   ],
+   "vfEq": [
+    "index",
+    0,
+    10,
+    368
+   ],
+   "NJmq": [
+    "defense2_bias6",
+    0,
+    4,
+    380
+   ],
+   "TTSs": [
+    "forward1_bias2",
+    0,
+    4,
+    394
+   ],
+   "gAPw": [
+    "defense2_bias5",
+    0,
+    4,
+    426
+   ],
+   "fjUw": [
+    "forward4_bias5",
+    0,
+    4,
+    430
+   ],
+   "LRnw": [
+    "forward3_bias6",
+    0,
+    4,
+    434
+   ],
+   "CQJx": [
+    "forward4_bias3",
+    0,
+    4,
+    441
+   ],
+   "OHMx": [
+    "forward2_bias2",
+    0,
+    4,
+    445
+   ],
+   "kgEy": [
+    "forward4_bias4",
+    0,
+    4,
+    457
+   ],
+   "zDfy": [
+    "defense2_bias4",
+    0,
+    4,
+    463
+   ],
+   "DShy": [
+    "defense3_bias6",
+    0,
+    4,
+    476
+   ],
+   "GwSz": [
+    "defense2_bias2",
+    0,
+    4,
+    486
+   ],
+   "RNez": [
+    "forward3_bias1",
+    0,
+    4,
+    492
+   ]
+  }
+ ]
+}

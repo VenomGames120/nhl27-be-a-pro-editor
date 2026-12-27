@@ -1,0 +1,10 @@
+dist/
+__pycache__/
+*.pyc
+*.log
+_SaveData/
+BeAPro*/
+Editor Backups/
+*.zip
+*.png
+!docs/profile.png
