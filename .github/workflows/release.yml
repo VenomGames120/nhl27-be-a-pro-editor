@@ -26,7 +26,7 @@ jobs:
           path: dist/*
           if-no-files-found: error
   release:
-    if: startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Build and publish the verified Windows 1.0.0 package')
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: windows-latest
     permissions:
@@ -36,27 +36,10 @@ jobs:
         with:
           name: windows
           path: dist
-      - name: Publish the initial release or stage a tagged update
+      - name: Stage a draft for review
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $files = (Get-ChildItem dist -File).FullName
-          if ($env:GITHUB_REF_TYPE -eq 'branch') {
-            $archive = 'NHL27-Be-a-Pro-Editor-1.0.0-windows.zip'
-            if (!(Test-Path "dist/$archive") -or !(Test-Path "dist/$archive.sha256")) { throw 'Missing release files' }
-            $expected = (Get-Content "dist/$archive.sha256").Split(' ')[0]
-            if ((Get-FileHash "dist/$archive").Hash -ne $expected) { throw 'Checksum mismatch' }
-            $notes = @'
-          **Windows 10/11 · 64-bit**
-
-          Download **NHL27-Be-a-Pro-Editor-1.0.0-windows.zip** under Assets. Extract the entire folder and open **NHL27-Be-a-Pro-Editor.exe**.
-
-          Save in NHL and return to the main menu before editing. Check the career date and slot, review your changes and use **Load** to open that slot in NHL.
-
-          Includes goalie and skater editing, relationship controls, ratings, X-Factors, draft pick swaps, lines, sliders and verified backups. See the [setup guide](https://github.com/VenomGames120/nhl27-be-a-pro-editor#readme) for limitations.
-          '@
-            gh release create v1.0.0 @files --target $env:GITHUB_SHA --repo $env:GITHUB_REPOSITORY --title 'NHL 27 Be a Pro Editor 1.0.0' --notes $notes --latest
-            exit $LASTEXITCODE
-          }
           gh release create $env:GITHUB_REF_NAME @files --repo $env:GITHUB_REPOSITORY --draft --verify-tag --generate-notes
