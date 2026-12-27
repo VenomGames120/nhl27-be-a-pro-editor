@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.12'
           architecture: x64
-      - run: python -m pip install --only-binary=:all: -r requirements.txt
+      - run: 'python -m pip install --only-binary=:all: -r requirements.txt'
       - run: python -B -m unittest discover -s tests -v
       - run: python -B build.py
       - uses: actions/upload-artifact@v4
@@ -26,7 +26,7 @@ jobs:
           path: dist/*
           if-no-files-found: error
   release:
-    if: startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish NHL 27 Be a Pro Editor 1.0.0')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Build and publish the verified Windows 1.0.0 package')
     needs: build
     runs-on: windows-latest
     permissions:
