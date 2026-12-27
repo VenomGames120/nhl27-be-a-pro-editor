@@ -23,6 +23,36 @@ def discover(base):
         if p.is_dir():return normalize(p)
     return None
 
+def startup_folder(base):
+    """A deliberately chosen folder takes priority. Never silently switch installations."""
+    try:
+        last=(PREFS/'last-folder.txt').read_text(encoding='utf8').strip()
+        if last:
+            return normalize(last) if Path(last).is_absolute() else None
+    except FileNotFoundError:
+        pass
+    except (OSError,ValueError):
+        return None
+    try:return discover(base)
+    except (OSError,ValueError):return None
+
+def folder_stamp(root):
+    if not root:return ()
+    plain(root)
+    if not root.is_dir():return None
+    rows=[]
+    for q in sorted(root.glob('BeAPro*')):
+        if not re.fullmatch('BeAPro[0-9]+',q.name):continue
+        try:
+            plain(q)
+            info=[]
+            for part in ('DATA','INDEX'):
+                st=(q/part).stat(follow_symlinks=False)
+                info.append((st.st_size,st.st_mtime_ns,st.st_ino))
+            rows.append((q.name,*info))
+        except (OSError,ValueError):rows.append((q.name,None))
+    return tuple(rows)
+
 def pick():
     import ctypes.wintypes as w
     class Info(ctypes.Structure):
@@ -43,14 +73,20 @@ def pick():
 class Session:
     def __init__(self,root=None,remember=False):
         self.root=normalize(root) if root else None
-        self.ids=set();self.current=None;self.remember=remember
+        self.watched=folder_stamp(self.root);self.pending=False
+        self.ids={};self.skip=[];self.current=None;self.remember=remember
         self.update=None
     def call(self,cmd,arg=None):
         try:return dict(ok=True,data=self.dispatch(cmd,arg))
         except Exception as ex:return dict(ok=False,error=str(ex) or 'Could not read this career.')
     def dispatch(self,cmd,arg):
+        if cmd=='measure':
+            check(arg in ('imperial','metric'),'Choose Imperial or Metric.')
+            PREFS.mkdir(parents=True,exist_ok=True)
+            (PREFS/'metric').touch() if arg=='metric' else (PREFS/'metric').unlink(missing_ok=True)
+            return arg
         if cmd=='preferences':
-            return {'auto':(PREFS/'check-releases').is_file() and bool(updates.REPO),'connected':bool(updates.REPO),'version':updates.VERSION}
+            return {'units':'metric' if (PREFS/'metric').is_file() else 'imperial','auto':(PREFS/'check-releases').is_file() and bool(updates.REPO),'connected':bool(updates.REPO),'version':updates.VERSION}
         if cmd=='auto':
             check(type(arg)==bool and updates.REPO,'No public feed for this build.')
             PREFS.mkdir(parents=True,exist_ok=True)
@@ -66,17 +102,39 @@ class Session:
         if cmd=='download':
             check(self.update and self.update.get('new') and arg==self.update['latest'],'Check for updates again.')
             return updates.download(self.update,Path.home()/'Downloads')
+        if cmd=='watch':
+            if not self.root:return {}
+            stamp=folder_stamp(self.root)
+            if stamp is None:
+                self.pending=False
+                return {'missing':True}
+            if stamp==self.watched:
+                self.pending=False
+                return {}
+            if stamp!=self.pending:
+                self.pending=stamp
+                return {}
+            lib=scan(self.root)
+            if stamp!=folder_stamp(self.root):return {}
+            self.watched=stamp;self.pending=False
+            ids={s['id']:s['revision'] for s in lib['slots']}
+            if self.ids==ids and self.skip==lib['skip']:return {}
+            self.ids=ids;self.skip=lib['skip']
+            return {'folder':lib}
         if cmd=='scan':
             root=self.root
             if arg=='pick':
                 path=pick()
                 if not path:return {'cancelled':True}
                 root=normalize(path)
-                if self.remember:
-                    PREFS.mkdir(parents=True,exist_ok=True)
-                    (PREFS/'last-folder.txt').write_text(str(root),encoding='utf8')
+            stamp=folder_stamp(root)
+            check(stamp is not None,'Save folder unavailable. Choose your save folder again.')
             result=scan(root) if root and root.is_dir() else dict(path=str(root or ''),slots=[],skip=[])
-            self.root=root;self.ids={s['id']:s['revision'] for s in result['slots']};self.current=None
+            if arg=='pick' and self.remember:
+                PREFS.mkdir(parents=True,exist_ok=True)
+                (PREFS/'last-folder.txt').write_text(str(root),encoding='utf8')
+            self.watched=stamp;self.pending=False
+            self.root=root;self.ids={s['id']:s['revision'] for s in result['slots']};self.skip=result['skip'];self.current=None
             return result
         if cmd=='refresh':
             check(self.root,'Choose your save folder first.')
@@ -87,13 +145,14 @@ class Session:
             check(sum(x['stamp']==newest['stamp'] for x in lib['slots'])==1,'Several slots share the latest save time. Choose one in the career list.')
             loaded=s.dispatch('load',newest['id'])
             check(scan(self.root)==lib,'NHL saved during refresh. Try again.')
+            self.watched=s.watched;self.pending=False;self.skip=s.skip
             self.current=s.current;self.ids=s.ids;self.revision=s.revision
             return dict(folder=lib,id=newest['id'],loaded=loaded)
         if cmd=='load':
             check(arg in self.ids,'Scan this folder first.')
             z=Career(self.root/arg)
             check(z.guard['INDEX']+z.guard['DATA']==self.ids[arg],'NHL updated this slot after scanning. Refresh and choose it again.')
-            result=dict(boards=z.boards,junior=z.junior,contract=z.contract,injured=z.injured,report=z.report(),presets=z.preset('list'),world=z.world,picks=z.picks,fields=z.fields,people=z.people,me=z.me,teams=z.teams,team=z.teams.get(z.p[z.I[z.me]+217],''),original=z.original(z.me),history=z.history(),summaries=z.summaries(),folder=str(backupdir(z.q)),day=z.m['SeasonYear'])
+            result=dict(market=z.trade_market(),boards=z.boards,junior=z.junior,contract=z.contract,injured=z.injured,report=z.report(),presets=z.preset('list'),world=z.world,picks=z.picks,fields=z.fields,people=z.people,me=z.me,teams=z.teams,team=z.teams.get(z.p[z.I[z.me]+217],''),original=z.original(z.me),history=z.history(),summaries=z.summaries(),folder=str(backupdir(z.q)),day=z.m['SeasonYear'])
             self.current=z
             self.revision=secrets.token_hex(16)
             result['revision']=self.revision
@@ -174,13 +233,7 @@ def main():
         for row in lib['slots']:s.dispatch('load',row['id'])
         assert (HOME/'index.html').exists()
         return
-    if not root:
-        root=discover(HOME)
-        try:
-            if not root:
-                last=(PREFS/'last-folder.txt').read_text(encoding='utf8').strip()
-                if last:root=normalize(last)
-        except (OSError,ValueError):pass
+    if not root:root=startup_folder(HOME)
     server,url=serve(Session(root,True))
     with server:
         for var in ('ProgramFiles(x86)','ProgramFiles','LOCALAPPDATA'):

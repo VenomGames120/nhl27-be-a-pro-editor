@@ -61,7 +61,7 @@ class League:
             require(len({x.Name for x in found})==len(fields))
             self.tables[name]=SimpleNamespace(Name=name,Fields=found,Records=records,written=written,
                                                start=pos,stride=stride,region=(start+36,end-4))
-        require(len(self.tables)==4)
+        require(len(self.tables)==5)
     def Table(self,name):
         return self.tables[name]
     def IsInvalid(self,t,i):

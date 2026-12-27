@@ -77,6 +77,63 @@ class Release(unittest.TestCase):
         with patch.object(app,'Career') as constructor:
             constructor.return_value.guard={'DATA':'abc','INDEX':'xyz'}
             with self.assertRaisesRegex(ValueError,'after scanning'):s.dispatch('load',q.name)
+    def test_folder_preference_and_missing_drive(self):
+        root=self.d/'Installed'/'_SaveData'/'PPSA34063'
+        root.mkdir(parents=True)
+        home=self.d/'Installed'/'Tools'/'Editor'
+        own=self.d/'Custom é'/'PPSA34063'
+        own.mkdir(parents=True)
+        with patch.object(app,'PREFS',self.d/'profile'):
+            self.assertEqual(app.startup_folder(home),root)
+            s=app.Session(root,True)
+            with patch.object(app,'pick',return_value=str(own)):
+                s.dispatch('scan','pick')
+            self.assertEqual(app.startup_folder(home),own)
+            own.rename(own.with_name('offline'))
+            self.assertIsNone(app.startup_folder(home))
+            self.assertTrue(s.dispatch('watch',None)['missing'])
+            self.assertFalse(s.call('scan')['ok'])
+            own.with_name('offline').rename(own)
+            self.assertEqual(app.startup_folder(home),own)
+    def test_incomplete_slot_disappears(self):
+        root=self.d/'PPSA34063'
+        empty=root/'BeAPro16'
+        empty.mkdir(parents=True)
+        s=app.Session(root)
+        self.assertEqual(s.dispatch('scan',None)['skip'],[empty.name])
+        empty.rename(root/'inactive')
+        self.assertEqual(s.dispatch('watch',None),{})
+        self.assertEqual(s.dispatch('watch',None)['folder']['skip'],[])
+    def test_display_units(self):
+        with patch.object(app,'PREFS',self.d/'prefs'):
+            s=app.Session()
+            self.assertEqual(s.dispatch('preferences',None)['units'],'imperial')
+            s.dispatch('measure','metric')
+            self.assertEqual(app.Session().dispatch('preferences',None)['units'],'metric')
+            self.assertFalse(s.call('measure','other')['ok'])
+            s.dispatch('measure','imperial')
+            self.assertEqual(app.Session().dispatch('preferences',None)['units'],'imperial')
+            self.assertIsNone(s.current)
+    def test_folder_watch(self):
+        import json
+        root=self.d/'A second user'/'PPSA34063'
+        root.mkdir(parents=True)
+        s=app.Session(root)
+        s.dispatch('scan',None)
+        q=root/'BeAPro5'
+        q.mkdir()
+        meta=dict(IsBackup=False,SeasonYear=20270305,PlayerFirstName='Sam',
+                  PlayerLastName='Smith',TeamFullName='Boston',PositionString='G')
+        data={'__SaveLoadMetaData':bytes(16)+json.dumps(meta).encode()}
+        slot.write_slot(q,data,list(data))
+        self.assertEqual(s.dispatch('watch',None),{})
+        result=s.dispatch('watch',None)
+        self.assertEqual(result['folder']['slots'][0]['name'],'Sam Smith')
+        self.assertIsNone(s.current)
+        self.assertEqual(s.dispatch('watch',None),{})
+        q.rename(root/'gone')
+        self.assertEqual(s.dispatch('watch',None),{})
+        self.assertFalse(s.dispatch('watch',None)['folder']['slots'])
     def test_slot(self):
         data={'Example':b'abc','Empty':b''}
         slot.write_slot(self.d,data,list(data))

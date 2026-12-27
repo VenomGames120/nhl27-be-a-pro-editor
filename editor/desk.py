@@ -192,6 +192,7 @@ class Career:
   if p[k+366] in self.teams and 1<=years<=8 and 500000<=salary<=20000000:
    self.contract=f'{self.teams[p[k+366]]} / {years} year'+('s' if years!=1 else '')+' remaining'
    self.field('salary','Contract','Annual salary ($)',salary,[500000,20000000,5000],lambda x:struct.pack_into('<H',p,k+95,x//5000),'My Pro','$5,000 increments')
+   self.field('term','Contract','Seasons remaining',years,[1,8],lambda x:p.__setitem__(k+267,x),'My Pro','Includes this season')
   self.injured=[]
   for r,u in enumerate(self.I):
    t=self.teams.get(p[u+217]);left=p[u+289]
@@ -243,7 +244,7 @@ class Career:
    add(j,group,l,v,d,lambda v:p.__setitem__(k+j,v-shift))
   byte(297,'Nationality',{0:'Canada',14:'United States',66:'Denmark',67:'Finland',69:'Sweden',76:'Russia',82:'Czechia',85:'Germany',95:'Slovakia',97:'Switzerland'})
   byte(285,'Handedness',{0:'Left',1:'Right'})
-  byte(287,'Height / inches',[60,84],'Bio',54);byte(377,'Weight / lb',[140,300],'Bio',120)
+  byte(287,'Height',[60,84],'Bio',54);byte(377,'Weight',[140,300],'Bio',120)
   byte(244,'Birth year',[1940,datetime.datetime.strptime(str(self.m['SeasonYear']),'%Y%m%d').year-16],'Bio',1900)
   byte(242,'Birth month',[1,12],'Bio',1);byte(241,'Birth day',[1,31],'Bio',1)
   if not me:
@@ -287,6 +288,12 @@ class Career:
     models={bytes(p[self.I[i]+401:self.I[i]+405]).hex():'Like '+self.name(i) for i in self.rows if p[self.I[i]+363]!=4 and (p[self.I[i]+364]<3)==(p[k+364]<3)}
     here=bytes(p[k+401:k+405]).hex();models[here]='Current growth profile'
     add('growth','Bio','Potential profile',here,models,lambda x:p.__setitem__(slice(k+401,k+405),bytes.fromhex(x)),'Copies growth settings only')
+  if not me and r in self.rows and p[k+366]==p[k+217]:
+   pay=struct.unpack_from('<H',p,k+95)[0]*5000
+   years=p[k+267]
+   if 1<=years<=8 and 500000<=pay<=20000000:
+    add('salary','Roster contract','Annual salary ($)',pay,[500000,20000000,5000],lambda x:struct.pack_into('<H',p,k+95,x//5000),'$5,000 increments')
+    add('term','Roster contract','Seasons remaining',years,[1,8],lambda x:p.__setitem__(k+267,x),'Includes this season')
   if r in self.rows:
    row=self.rows[r];jer=self.gr(row,'jersey')
    def jersey(x,row=row):
@@ -298,6 +305,26 @@ class Career:
   hair=struct.unpack_from('<H',p,k+141)[0]
   hids=sorted({struct.unpack_from('<H',p,u+141)[0] for u in self.I})
   add('hair','Look','Hair model',hair,{i:'Style '+str(i) for i in hids if i<500 or i==hair},lambda x:struct.pack_into('<H',p,k+141,x))
+  if me and p[k+286] in (0,1):
+   # The player card stores a separate art index and a portrait flag.
+   audio={'0':'Default commentary'}
+   for donor,offset in enumerate(self.I):
+    idx=struct.unpack_from('<H',p,offset+93)[0]
+    if donor!=r and 0<idx<65535 and self.name(donor):audio.setdefault(str(idx),self.name(donor))
+   now=struct.unpack_from('<H',p,k+93)[0]
+   audio.setdefault(str(now),'Current commentary')
+   add('audio','Commentary','Commentary audio ID (experimental)',now,audio,lambda x:struct.pack_into('<H',p,k+93,x),'In-game audio only')
+   photos={'0':'Default player card'}
+   for donor,offset in enumerate(self.I):
+    art=struct.unpack_from('<H',p,offset+91)[0]
+    if donor!=r and p[offset+286]==1 and 0<art<65535 and self.name(donor):
+     photos.setdefault(str(art),self.name(donor))
+   current=struct.unpack_from('<H',p,k+91)[0] if p[k+286] else 0
+   if current!=65535 and p[k+286]==1:
+    photos.setdefault(str(current),'Current photo')
+    def portrait(x):
+     struct.pack_into('<H',p,k+91,x);p[k+286]=1
+    add('portrait','Portrait','Player card photo',current,photos,portrait,'Uses an existing in-game photo')
   head,tex=struct.unpack_from('<II',p,k+55)
   faceMap={**faces}
   if me:
@@ -336,7 +363,94 @@ class Career:
   if me:
    xp=[num(self.b,e.XP_OFF+4*i) for i in range(19 if g else 25)]
    if max(xp)<1000000:add('boost','Ratings','Player progression',0,{0:'Keep current',1:'Update for 99 ratings'},lambda x:None)
+ def trade_market(self):
+  """List stable, dressed NHL records and the numbers reserved on each roster."""
+  members={};numbers={t:[] for t in self.teams};clubs={}
+  t,_,gt=table(self.db,'leagueteams')
+  rt,_,gr=table(self.db,'leaguerostertable')
+  for team in self.teams:clubs[team]=gt(team,'teamname')
+  for j in range(rt.written):
+   if self.db.IsInvalid(rt,j):continue
+   team=gr(j,'team')
+   if team in numbers:numbers[team].append(gr(j,'jersey'))
+  for r,j in self.rows.items():
+   k=self.I[r];team=gr(j,'team');number=gr(j,'jersey')
+   line=[x for x in self.boards[self.teams[team]]['slots'] if re.fullmatch(r'l[1-4](?:lw|c|rw|ld|rd)|g[12]',x) and gr(j,x)]
+   if len(line)!=1:continue
+   line=line[0]
+   group='G' if line.startswith('g') else 'D' if line.endswith('d') else 'F'
+   role=self.p[k+364];goalie=self.p[k+363]==4
+   if not goalie and role>4:continue
+   pos='G' if goalie else ['C','LW','RW','LD','RD'][role]
+   cap=gr(j,'captain');style=gr(j,'playerstyle')
+   salary=struct.unpack_from('<H',self.p,k+95)[0]*5000
+   term=self.p[k+267]
+   reason=''
+   if gr(j,'rosterstatus')!=1 or self.p[k+366]!=team or self.p[k+309]!=number or not 1<=number<=99 or numbers[team].count(number)!=1:reason='Check roster or jersey'
+   elif self.p[k+289] or (r==self.me and self.m.get('IsPlayerInjured')):reason='Injured'
+   elif cap:reason='Reassign the captaincy first'
+   elif group!=('G' if goalie else 'D' if role>=3 else 'F'):reason='Out of position'
+   elif not (500000<=salary<=20000000 and 1<=term<=8):reason='Contract unavailable'
+   elif r==self.me and (self.m['TeamFullName']!=clubs[team] or [v for key,v in e.kv_read(self.c) if key==247]!=[team]):reason='Unverified career team'
+   members[r]=dict(name=self.name(r),team=team,number=number,pos=pos,group=group,line=line,ovr=self.p[k+386],salary=salary,years=term,reason=reason,style=style)
+  affiliates={t:{self.p[u+217] for u in self.I if 32<=self.p[u+217]<64 and self.p[u+366]==t} for t in self.teams}
+  parents={t:next(iter(options)) for t,options in affiliates.items() if len(options)==1}
+  if self.me in members:
+   my=members[self.me];org=my['team']
+   if len(self.b)!=6824 or self.b[4959]!=org or parents.get(org)!=self.b[4958]:my['reason']='Check NHL affiliation'
+  return dict(members=members,numbers=numbers,clubs=clubs,affiliates=parents)
+
+ def exchange(self,pair):
+  check(type(pair)==list and len(pair)==2 and all(type(i)==int for i in pair),'Select two players.')
+  market=self.trade_market();members=market['members']
+  check(all(i in members and not members[i]['reason'] for i in pair),'One of these players is unavailable. Refresh the trade screen.')
+  a,b=pair;left,right=members[a],members[b]
+  check(left['team']!=right['team'],'Choose two different clubs.')
+  check(left['group']==right['group'],'Match two forwards, two defensemen or two goalies.')
+  if self.me in pair:
+   check(left['line']==right['line'],'Match your exact lineup spot to preserve your career role.')
+  self.trade_before={r:(self.rows[r],members[r]) for r in pair}
+  for r,other in ((a,b),(b,a)):
+   src=members[r];target=members[other];club=target['team']
+   check(src['number']==target['number'] or src['number'] not in market['numbers'][club],'Jersey number already in use. Edit it before trading.')
+   k=self.I[r];j=self.rows[other]
+   self.p[k+217]=self.p[k+366]=club
+   for field,v in [('playerindex',r),('jersey',src['number']),('playerstyle',src['style'])]:
+    if self.gr(j,field)!=v:self.dbset('leaguerostertable',j,field,v)
+   if r==self.me:
+    check(club in market['affiliates'],'Cannot verify the destination affiliate.')
+    states,_,get=table(self.db,'leaguestates')
+    for tier,offset,value in [(0,4959,club),(1,4958,market['affiliates'][club])]:
+     match=[j for j in range(states.written) if not self.db.IsInvalid(states,j) and get(j,'key')==35+tier and get(j,'tier')==tier and get(j,'type')==5]
+     check(len(match)==1 and get(match[0],'value')==self.b[offset],'Career schedule and affiliation disagree.')
+     self.dbset('leaguestates',match[0],'value',value)
+     owners=[j for j in range(states.written) if not self.db.IsInvalid(states,j) and get(j,'key')==21+tier and get(j,'tier')==tier and get(j,'type')==3]
+     def club_flag(index):
+      check(0<=index-32*tier<32,'Unknown league team index.')
+      bit=1<<(index-32*tier)
+      return bit if bit<2147483648 else bit-4294967296
+     check(len(owners)==1 and get(owners[0],'value')==club_flag(self.b[offset]),'Unknown controlled team. Trade cancelled.')
+     self.dbset('leaguestates',owners[0],'value',club_flag(value))
+    self.b[4958]=market['affiliates'][club]
+    self.b[4959]=club
+    if struct.unpack_from('<H',self.b,5310)[0]==src['team']:struct.pack_into('<H',self.b,5310,club)
+    for ix,(key,v) in enumerate(e.kv_read(self.c)):
+     if key==247:e.kv_write(self.c,ix,club)
+    tag='__SaveLoadMetaData';old=self.f[tag]
+    check(num(old,0)==len(old)-16,'Unexpected career metadata.')
+    name=json.dumps(market['clubs'][club],ensure_ascii=False).encode('utf8')
+    raw,count=re.subn(rb'("TeamFullName"\s*:\s*)"[^"]*"',lambda m:m[1]+name,old[16:])
+    check(count==1,'Cannot identify your team in the save.')
+    self.f[tag]=struct.pack('<I',len(raw))+old[4:16]+raw
+  self.trade_expected={a:right['team'],b:left['team']}
+
  def apply(self,changes):
+  if isinstance(changes,dict) and 'trade' in changes:
+   check(len(changes)==1,'Save the trade separately from other edits.')
+   self.exchange(changes['trade'])
+   self.c.get(DB)[:]=bytes(self.db.Data)
+   self.f[self.q.name]=self.c.build()
+   return
   check(isinstance(changes,dict) and all(k in self.fields for k in changes),'Reload this slot before editing.')
   check(sum(a.startswith('draft') for a in changes)<=1,'Choose one draft swap at a time.')
   check(changes,'No edits selected.');touched=set();prefix='p%d.'%self.me
@@ -376,6 +490,17 @@ class Career:
   check(f==self.f and o==self.o and all(c.get(h['id'])==self.c.get(h['id']) for h in c.chunks),'Round trip mismatch.')
   db=parse(c)
   for tn,i,a,v in self.checks:check(table(db,tn)[2](i,a)==v,'League row mismatch.')
+  if hasattr(self,'trade_expected'):
+   for r,club in self.trade_expected.items():
+    row=next(j for i,j in self.rows.items() if i in self.trade_expected and i!=r)
+    gt=table(db,'leagueteams')[2];gr=table(db,'leaguerostertable')[2]
+    oldrow,rec=self.trade_before[r]
+    check(gr(row,'jersey')==rec['number'] and gr(row,'playerstyle')==rec['style'] and gr(row,'rosterstatus')==1,'Lineup assignment did not survive the trade.')
+    roster=c.get(c.PLAYERS_ID);k=self.I[r]
+    check(gr(row,'team')==club and gr(row,'playerindex')==r and roster[k+217]==roster[k+366]==club,'Trade verification failed.')
+    check(roster[k+309]==rec['number'] and roster[k+267]==rec['years'] and struct.unpack_from('<H',roster,k+95)[0]*5000==rec['salary'],'Trade changed a jersey or contract.')
+    if r==self.me:
+     check(meta(f)['TeamFullName']==gt(club,'teamname') and dict(e.kv_read(c))[247]==club and c.get(c.BAP_ID)[4959]==club,'Career team mismatch.')
   # Reopen the stored slot, validating identity, layout and every league checksum.
   check(num(c.get(c.BAP_ID),0)==self.me and meta(f)['IsBackup'] is False and
         (path/'NAME').read_bytes()==path.name.encode(),'Slot identity changed.')
@@ -413,7 +538,9 @@ class Career:
    stage.rename(q);other.verify(q);check(snapshot(q)==after,'Installation mismatch.')
   except Exception:
    if q.exists() and not stage.exists():q.rename(stage)
-   if not q.exists():old.rename(q);raise
+   if not q.exists():old.rename(q)
+   else:raise ValueError(f'NHL created a new slot during the edit. Both copies were kept. Check {folder} before retrying.')
+   raise
   try:
    if snapshot(old)==snapshot(orig):shutil.rmtree(old)
   except OSError:pass  # verified commit already succeeded

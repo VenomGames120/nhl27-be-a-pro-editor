@@ -65,9 +65,16 @@ nav button{font-size:11px;letter-spacing:0}.sub button{letter-spacing:0}.item{ga
 .meter i{position:absolute;top:0;bottom:0;background:#39ce8d}.meter i.low{background:#ff5667}
 #findQuery{width:100%;margin:14px 0}#results .item span{color:#97abbe}
 @media(max-width:650px){.relation{grid-template-columns:1fr 85px 60px;gap:6px}.relation .meter{grid-row:2;grid-column:1/-1}#status{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.tradeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tradeSide{margin:0;min-width:0}.tradeSide .tools{justify-content:space-between}.tradeSide select{width:calc(100% - 110px);min-width:115px}.tradeSide .item{font-size:14px}.tradeSide .item b{min-width:30px}
+.tradeSide .item:disabled{opacity:.64}.tradeSide .item:disabled .note{color:#f2bc78}
+.tradeSide .list{max-height:42vh}.tradeSide .item.on{border-left:3px solid var(--mint)}
+#lookup{margin:10px 0;width:100%}#catalog span{color:#a8bdd3}
+@media(max-width:850px){.tradeGrid{grid-template-columns:minmax(0,1fr)}.tradeSide .list{max-height:31vh}}
+#watchNotice[hidden]{display:none}#watchNotice{margin:10px auto 0}
 </style>
 <header><div class=wrap><div class=row><div class=brand>NHL 27 <em>Be a Pro Editor</em></div><div class="row pickers"><button onclick="library()" id=slot>Choose career ▾</button><button id=refresh title="Reload the most recently written regular save (F5)" onclick="refreshLatest()">&#8635; Refresh</button></div><button onclick="review()" id=review class=main disabled>Review edits</button></div><nav id=nav></nav></div></header>
-<main class=wrap id=content></main><div class=foot><footer class=wrap><i class=dot></i><span id=status role=status>Local files only</span><button id=findField title="Search this career (Ctrl+K)" onclick="findField()" disabled>Find</button><button class=push onclick="discard()" id=reset disabled>Discard edits</button><button id=updates onclick="updatesPanel()">Updates</button></footer></div>
+<aside class="wrap hint" id=watchNotice role=status hidden></aside><main class=wrap id=content></main><div class=foot><footer class=wrap><i class=dot></i><span id=status role=status>Local files only</span><button id=findField title="Search this career (Ctrl+K)" onclick="findField()" disabled>Find</button><button class=push onclick="discard()" id=reset disabled>Discard edits</button><button id=updates onclick="updatesPanel()">Updates</button></footer></div>
 <dialog id=pop></dialog><div id=veil hidden><div id=msg></div></div>
 <script>
 async function localDesk(cmd,arg=null){
@@ -93,8 +100,8 @@ async function updatesPanel(){
 
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),entries=Object.entries
 let db,save,folder,fields={},changes={},tab='My Pro',sub='Profile',player,team,lineTeam,query='',focusPlayer=false
-const tabs={'My Pro':['Profile','Face scans','Appearance','Equipment','Coach & career'],Ratings:['Attributes','X-Factors'],League:['Roster','Draft','Lines','Tactics','Injuries'],Gameplay:['Game setup','Sliders'],Backups:[]}
-const value=k=>changes[k]??fields[k]?.v,desc=(f,v)=>esc(f.d?.[v]&&!Array.isArray(f.d)&&typeof f.d!='string'?f.d[v]:v),name=r=>db.people.find(x=>x[0]==r)?.[1]||save.name
+const tabs={'My Pro':['Profile','Face scans','Appearance','Equipment','Coach & career'],Ratings:['Attributes','X-Factors'],League:['Roster','Trades','Draft','Lines','Tactics','Injuries'],Gameplay:['Game setup','Sliders'],Backups:[]}
+const value=k=>changes[k]??fields[k]?.v,desc=(f,v)=>measure(f,v)||esc(f.d?.[v]&&!Array.isArray(f.d)&&typeof f.d!='string'?f.d[v]:v),name=r=>db.people.find(x=>x[0]==r)?.[1]||save.name
 function modal(title,body){$('pop').innerHTML='<div class=row><h2>'+esc(title)+'</h2><button aria-label="Close" class="push close" onclick="$(\'pop\').close()">×</button></div>'+body;$('pop').showModal()}
 async function call(c,a,text='Reading local save…'){
  $('msg').textContent=text;$('veil').hidden=false
@@ -104,14 +111,45 @@ async function call(c,a,text='Reading local save…'){
 }
 function dirty(){return Object.keys(changes).length}
 function discard(){selectedSpot=null;if(!dirty()||confirm('Clear all pending edits?')){changes={};draw()}}
-function status(){$('findField').disabled=!db;let n=dirty();$('review').disabled=!n;$('review').textContent=n?'Review edits  ·  '+n:'Review edits';$('reset').disabled=!n;$('status').textContent=n?n+' unsaved  /  '+save.label+'  ·  '+save.date:'Local only   /   A verified backup is made before each save'}
+function status(){$('findField').disabled=!db;let n=dirty();$('review').disabled=!n||!!blockedReason;$('review').textContent=n?'Review edits  ·  '+n:'Review edits';$('reset').disabled=!n;$('status').textContent=n?n+' unsaved  /  '+save.label+'  ·  '+save.date:'Local only   /   A verified backup is made before each save'}
+let watching=false,blockedReason=''
+function watchState(reason='',message=''){
+ const notice=$('watchNotice')
+ const changed=blockedReason!==reason
+ blockedReason=reason
+ notice.textContent=reason||message
+ notice.hidden=!notice.textContent
+ if(changed&&$('pop').open&&$('commit'))$('pop').close()
+ if(changed)status()
+}
+function canWrite(){
+ if(!blockedReason)return true
+ modal('Reopen your career','<p>'+esc(blockedReason)+'</p><button class=dark onclick="library()">Open career list</button>')
+ return false
+}
+async function watchFolder(){
+ if(watching||!folder?.path||!$('veil').hidden)return
+ watching=true
+ const prior=folder
+ try{
+  const result=await localDesk('watch')
+  if(folder!==prior)return
+  if(!result.ok||result.data.missing){watchState('Save folder unavailable. Choose the folder again from the career list.');return}
+  if(!result.data.folder&&!blockedReason.startsWith('Save folder unavailable.'))return
+  if(result.data.folder)folder=result.data.folder
+  const changed=save&&folder.slots.find(x=>x.id===save.id)?.revision!==save.revision
+  watchState(changed?'NHL changed this slot. Reopen it from the career list before saving.':'',folder.skip.length?'Some saves are still being written or could not be read. Open the list to rescan.':save?'Save list updated. Your selection and unsaved changes are unchanged.':'Save list updated.')
+  if($('pop').open&&$('pop').querySelector('#chooseRoot'))library()
+ } catch{}finally{watching=false}
+}
+setInterval(watchFolder,4000)
 function library(){if(!folder)return;
- modal('Career library','<div class=tools><button class=dark onclick="scan(\'pick\')">Choose save folder…</button><button class=push onclick="scan()">Rescan</button></div><div class=path>'+esc(folder.path||'Select Faceoff, _SaveData, PPSA34063 or a slot folder')+'</div><p>Regular saves by career date. Backup slots are hidden.</p><div class=list>'+ (folder.slots.map((s,i)=>'<button class="item '+(s.id==save?.id?'on':'')+'" onclick="load('+i+')"><b>'+esc(s.label)+'</b><div>'+esc(s.name)+' · '+esc(s.pos)+'<span class=note>'+esc(s.team)+'</span></div><span class=push>'+esc(s.date)+'</span></button>').join('')||'<p>No regular saves here. Browse to your save folder.</p>')+'</div>'+(folder.skip.length?'<p>Unreadable slots · '+esc(folder.skip.join(', '))+'</p>':''))
+ modal('Career library','<div class=tools><button class=dark id=chooseRoot onclick="scan(\'pick\')">Choose save folder…</button><button class=push onclick="scan()">Rescan</button></div><div class=path>'+esc(folder.path||'Select Faceoff, _SaveData, PPSA34063 or a slot folder')+'</div><p>Choose a folder once. The editor remembers it and watches for changes while open. Regular saves are sorted by career date.</p><div class=list>'+ (folder.slots.map((s,i)=>'<button class="item '+(s.id==save?.id?'on':'')+'" onclick="openSlot(\''+s.id+'\')"><b>'+esc(s.label)+'</b><div>'+esc(s.name)+' · '+esc(s.pos)+'<span class=note>'+esc(s.team)+'</span></div><span class=push>'+esc(s.date)+'</span></button>').join('')||'<p>No regular saves here. Browse to your save folder.</p>')+'</div>'+(folder.skip.length?'<p>Unreadable slots · '+esc(folder.skip.join(', '))+'</p>':''))
 }
 async function scan(source,selected,first=false){
  if(dirty()&&!confirm('Rescanning clears pending edits. Continue?'))return
  let next=await call('scan',source,'Scanning careers…');if(next.cancelled)return
- $('pop').close();folder=next;db=save=null;changes={};fields={};$('content').innerHTML='<section class="empty box"><small>CAREER LIBRARY</small><h1>Choose your career</h1><p>Start with the folder that holds your Be A Pro saves. You can also select your Faceoff folder.</p><button class=main onclick="library()">Open library</button></section>';$('slot').textContent='Choose career ▾';$('nav').innerHTML='';status()
+ watchState();$('pop').close();folder=next;db=save=null;changes={};fields={};$('content').innerHTML='<section class="empty box"><small>CAREER LIBRARY</small><h1>Choose your career</h1><p>Start with the folder that holds your Be A Pro saves. You can also select your Faceoff folder.</p><button class=main onclick="library()">Open library</button></section>';$('slot').textContent='Choose career ▾';$('nav').innerHTML='';status()
  let i=folder.slots.findIndex(s=>s.id===selected)
  if(i>=0||first&&folder.slots.length&&!folder.skip.length&&folder.slots.filter(x=>x.stamp===Math.max(...folder.slots.map(y=>y.stamp))).length===1)await load(i>=0?i:folder.slots.reduce((a,b,j)=>b.stamp>folder.slots[a].stamp?j:a,0));else library()
 }
@@ -125,19 +163,38 @@ async function refreshLatest(){
  $('status').textContent='Refreshed  /  '+save.label+'  /  '+save.name+'  /  '+save.date
 }
 window.addEventListener('keydown',ev=>{if(ev.key==='F5'||(ev.ctrlKey&&ev.key.toLowerCase()==='r')){ev.preventDefault();if(!ev.repeat)refreshLatest()}})
+function openSlot(id){const i=folder.slots.findIndex(s=>s.id===id);if(i<0)return library();return load(i)}
 async function load(i){
  if(dirty()&&!confirm('Switching careers clears pending edits. Continue?'))return
  $('pop').close();let s=folder.slots[i];showCareer(s,await call('load',s.id,'Checking player and league data…'))
 }
 function showCareer(s,loaded){
- uniforms={};db=loaded;save={...s};focusPlayer=false;fields=db.fields;player=db.me;pickNo=0;team=db.team||Object.values(db.teams)[0];lineTeam=db.junior||team;changes={}
+ watchState();uniforms={};db=loaded;save={...s};focusPlayer=false;fields=db.fields;player=db.me;pickNo=0;team=db.team||Object.values(db.teams)[0];lineTeam=db.junior||team;changes={};initTrades()
  $('slot').textContent=s.label+'   /   '+s.date+'  ▾';go('My Pro')
 }
 function go(t,s=tabs[t][0]){selectedSpot=null;if(s=="Lines")unitView="Forwards";tab=t;sub=s;query='';if(t!='League'||s!='Roster')player=db.me;draw();scrollTo(0,0)}
 function set(k,x){if(/^p\d+\.[rb]\d+$/.test(k)&&Number(x)!=99)delete changes[k.split('.')[0]+'.boost'];if(String(x)===String(fields[k].v))delete changes[k];else changes[k]=x;status()}
-function update(el){let k=el.dataset.k;if(!el.checkValidity()){el.reportValidity();el.value=value(k);return}set(k,el.type==='number'?Number(el.value):el.value);let group=el.closest('.cell');if(group)group.classList.toggle('changed',[...group.querySelectorAll('[data-k]')].some(x=>x.dataset.k in changes));if(k.endsWith('.jersey')&&$('jerseyNo'))$('jerseyNo').textContent=el.value;if(k.endsWith('.jersey'))showShirts();if(k.endsWith('.r0')&&$('overall'))$('overall').textContent=el.value;if(k.startsWith('rel')){let row=el.closest('.relation'),bar=row.querySelector('i'),pct=(Number(value(k))-10000)/200;row.classList.toggle('changed',k in changes);bar.style.left=Math.min(50,50+pct)+'%';bar.style.width=Math.abs(pct)+'%';bar.classList.toggle('low',pct<0);row.querySelector('button').disabled=pct===50}if(sub==='X-Factors'){let button=$('eliteTiers');if(button)button.disabled=![0,1,2].some(i=>Number(value('p'+player+'.x'+i))>=0)}}
+function update(el){let k=el.dataset.k;if(!el.checkValidity()){el.reportValidity();el.value=value(k);return}set(k,(el.type==='number'||measure(fields[k],0))?Number(el.value):el.value);let group=el.closest('.cell');if(group)group.classList.toggle('changed',[...group.querySelectorAll('[data-k]')].some(x=>x.dataset.k in changes));if(k.endsWith('.jersey')&&$('jerseyNo'))$('jerseyNo').textContent=el.value;if(k.endsWith('.jersey'))showShirts();if(k.endsWith('.r0')&&$('overall'))$('overall').textContent=el.value;if(k.startsWith('rel')){let row=el.closest('.relation'),bar=row.querySelector('i'),pct=(Number(value(k))-10000)/200;row.classList.toggle('changed',k in changes);bar.style.left=Math.min(50,50+pct)+'%';bar.style.width=Math.abs(pct)+'%';bar.classList.toggle('low',pct<0);row.querySelector('button').disabled=pct===50}if($('contractSummary')&&(k.endsWith('salary')||k.endsWith('term'))){let c=k.replace(/(salary|term)$/,'');$('contractSummary').innerHTML=contractSummary(c+'salary',c+'term')}if(sub==='X-Factors'){let button=$('eliteTiers');if(button)button.disabled=![0,1,2].some(i=>Number(value('p'+player+'.x'+i))>=0)}}
+let units='imperial'
+function measure(f,n){
+ if(f.g!=='Bio')return ''
+ if(f.l==='Height')return units==='metric'?(n*2.54).toFixed(1)+' cm':Math.floor(n/12)+' ft '+(n%12)+' in'
+ if(f.l==='Weight')return units==='metric'?(n*0.45359237).toFixed(1)+' kg':n+' lb'
+ return ''
+}
+function unitPicker(){
+ return '<label class="push row">Units <select aria-label="Measurement system" onchange="changeUnits(this)"><option value="imperial" '+(units==='imperial'?'selected':'')+'>Imperial · ft / lb</option><option value="metric" '+(units==='metric'?'selected':'')+'>Metric · cm / kg</option></select></label>'
+}
+async function changeUnits(el){
+ try{units=await call('measure',el.value,'Saving display preference…');draw()}
+ finally{el.value=units}
+}
 function control(k){
  let f=fields[k],d=f.d,v=value(k),a=' required aria-label="'+esc((['Ratings','Base ratings'].includes(f.g)?(f.g==='Ratings'?'Current ':'Base '):'')+f.l)+'" data-k="'+k+'" onchange="update(this)" '
+ if(measure(f,v)){
+  const choices=Array.from({length:d[1]-d[0]+1},(_,j)=>d[0]+j)
+  return '<select '+a+'>'+choices.map(n=>'<option value="'+n+'" '+(n==v?'selected':'')+'>'+measure(f,n)+'</option>').join('')+'</select>'
+ }
  if(d==='text')return '<input type=text maxlength=24 '+a+' value="'+esc(v)+'">'
  if(Array.isArray(d))return '<input type=number '+a+' min="'+d[0]+'" max="'+d[1]+'" step="'+(d[2]||1)+'" value="'+esc(v)+'">'
  return '<select '+a+'>'+entries(d).map(([i,n])=>'<option value="'+esc(i)+'" '+(i==v?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
@@ -154,6 +211,8 @@ function findField(){
  for(const [page,list] of entries(tabs)){
   for(const subpage of list)add(subpage,[page,subpage],'',subpage==='Roster'?'players search team':subpage==='Draft'?'pick swap ownership':subpage==='Face scans'?'licensed heads':'')
  }
+ if(fields['p'+db.me+'.portrait'])add('Player card photo',['My Pro','Profile'],'','portrait picture')
+ if(fields['p'+db.me+'.audio'])add('Commentary name · Experimental',['My Pro','Profile'],'','audio announcer')
  add('Captains',['League','Lines'],'','letters captaincy alternate')
  add('Backups',['Backups'],'','restore checkpoint')
  for(const [k,f] of entries(fields)){
@@ -170,6 +229,7 @@ function findField(){
   const target=e.target.closest('[data-index]');if(!target)return
   const {page,k,label}=items[+target.dataset.index]
   $('pop').close();focusPlayer=false;go(...page)
+  if(label==='Player card photo'||label==='Commentary name · Experimental'){openCatalog(label==='Player card photo'?'portrait':'audio');return}
   if(label==='Captains'){unitView='Captains';draw()}
   if(k){const el=$('content').querySelector('[data-k="'+CSS.escape(k)+'"]');if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}
  }
@@ -190,9 +250,9 @@ function sweater(t,side,no){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 146"><defs><path id="s" d="M55 9Q78 20 101 9L128 20 153 92 130 103 111 61 115 136Q78 145 41 136L45 61 26 103 3 92 28 20Z"/><clipPath id="j"><use href="#s"/></clipPath><linearGradient id="fold"><stop stop-opacity=".27"/><stop offset=".35" stop-color="white" stop-opacity=".09"/><stop offset=".72" stop-opacity="0"/><stop offset="1" stop-opacity=".34"/></linearGradient></defs><use href="#s" fill="'+a+'" stroke="#ffffff55"/><g clip-path="url(#j)"><path d="M-2 58L38 74M118 74L158 58M40 117H116" stroke="'+b+'" stroke-width="17"/><path d="M-2 58L38 74M118 74L158 58M40 117H116" stroke="'+c+'" stroke-width="10"/><path d="M52 6Q78 43 104 6" stroke="'+c+'" stroke-width="5" fill="#07101b"/><text x="78" y="47" fill="'+b+'" text-anchor="middle" font-size="14" font-family="Arial" font-weight="bold" letter-spacing="2">'+t+'</text><text x="78" y="95" fill="'+b+'" text-anchor="middle" font-size="53" font-family="Bahnschrift" font-weight="bold">'+(no||'')+'</text><use href="#s" fill="url(#fold)"/></g></svg>'
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
 }
-function shirt(t){let i=(!t&&db.world)?db.world:Object.keys(db.teams).find(k=>db.teams[k]===t)
+function shirt(t,number=null){let i=(!t&&db.world)?db.world:Object.keys(db.teams).find(k=>db.teams[k]===t)
  if(i===undefined)return ''
- return '<button type=button class=shirt title="Click to switch between home and away previews" onclick="toggleShirt()"><img alt="'+esc(t)+' jersey" data-id="'+i+'"><small></small></button>'}
+ return '<button type=button class=shirt title="Click to switch between home and away previews" onclick="toggleShirt()"><img alt="'+esc(t)+' jersey" data-id="'+i+'" data-jersey="'+esc(number??'')+'"><small></small></button>'}
 function toggleShirt(){side=side=='home'?'away':'home';showShirts()}
 async function showShirts(){
  for(let img of document.querySelectorAll('.shirt img')){
@@ -200,7 +260,7 @@ async function showShirts(){
  img.dataset.preview=key;img.nextElementSibling.textContent=side+'  ⇄'
  let club=db.teams[i]||'INT'
  if(!uniforms[key]){let r=await localDesk('uniform',[i,side]);if(r.ok&&r.data)uniforms[key]=r.data}
- if(!uniforms[key]){img.src=sweater(club,side,club==db.team||i===db.world?value('p'+db.me+'.jersey'):'');continue}
+ if(!uniforms[key]){img.src=sweater(club,side,img.closest('.tradeSide')?img.dataset.jersey:(club==db.team||i===db.world?value('p'+db.me+'.jersey'):''));continue}
  if(img.dataset.preview===key)img.src=uniforms[key]
  }}
 function hero(){
@@ -293,6 +353,86 @@ function draftPanel(){
  return box(f.w+' · Pick swap','Changes who owns a pick. NHL still decides which player is selected. Interviews or the draft lottery may override this order.',
  '<div class=tools><label>Overall pick &nbsp; <select id=pick onchange="delete changes[&quot;draft&quot;+pickNo];pickNo=+this.value;draw()">'+db.picks.map((a,i)=>'<option value="'+i+'" '+(i===pickNo?'selected':'')+'>#'+(i+1)+' · '+esc(a)+' · Round '+(1+Math.floor(i/32))+'</option>').join('')+'</select></label><label>New owner &nbsp; <select id=owner onchange="set(this.dataset.k,this.value);draw()" data-k="'+k+'">'+entries(f.d).sort((a,b)=>a[1].localeCompare(b[1])).map(([i,n])=>'<option value="'+i+'" '+(+i===other?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>'+shirt(db.picks[other])+'</div><div class=hint>'+esc(text)+'</div><p>One same-round swap at a time. Keep a manual save before advancing.</p>')
 }
+const dollars=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
+function contractPanel(roster=false){
+ const g=roster?'Roster contract':'Contract',prefix=roster?'p'+player+'.':''
+ if(!keys(g).length)return roster?'':box('Contract · Experimental','A signed NHL contract is required.','')
+ const salary=prefix+'salary',term=prefix+'term',club=roster?db.people.find(x=>x[0]===player)?.[2]:db.team
+ return box('Contract · Experimental', (club||'NHL')+' · Seasons include the current year. Salary is in US dollars, in $5,000 increments.',
+ grid(g)+'<div class=hint id=contractSummary>'+contractSummary(salary,term)+'</div><p>Keep a spare save. Future negotiations have not been verified. Past earnings stay the same. Check the salary cap and eligibility in NHL.</p>')
+}
+function contractSummary(s,t){
+ const yearly=value(s),n=value(t)
+ return dollars(yearly)+' per season &nbsp; × &nbsp; '+n+' season'+(n==1?'':'s')+' &nbsp; = &nbsp; <b>'+dollars(yearly*n)+'</b> at this rate'
+}
+function photoPanel(){
+ const pre='p'+db.me+'.'
+ return ['portrait','audio'].map(kind=>{
+  const k=pre+kind,f=fields[k];if(!f)return ''
+  const audio=kind==='audio'
+  return box(audio?'Commentary name · Experimental':'Player card photo',audio?'Choose an existing player’s audio ID. The ID saves correctly, but the announcers may still use your number or skip the name.':'Choose a player whose existing photo you want on the card. Your name, face model and ratings stay the same.',
+   '<div class=tools><b>'+desc(f,value(k))+' · ID '+esc(value(k))+'</b>'+btn('Choose player',"openCatalog('"+kind+"')",'dark')+btn('Default',"set('"+k+"','0');draw()")+(k in changes?btn('Undo',"set('"+k+"',fields['"+k+"'].v);draw()"):'')+'</div>')
+ }).join('')
+}
+function openCatalog(kind){
+ const k='p'+db.me+'.'+kind,f=fields[k]
+ modal(kind==='audio'?'Commentary name · Experimental':'Choose a player photo','<input id=lookup type=search aria-label="Player name or ID" placeholder="Search player names or IDs"><div class=list id=catalog></div>')
+ const list=entries(f.d).sort((a,b)=>a[1].localeCompare(b[1]))
+ function render(){
+  const q=$('lookup').value.trim().toLowerCase()
+  $('catalog').innerHTML=list.filter(([id,n])=>n.toLowerCase().includes(q)||id.startsWith(q)).slice(0,80).map(([id,n])=>'<button class=item data-id="'+esc(id)+'">'+esc(n)+'<span class=push>ID '+esc(id)+'</span></button>').join('')||'<p>No matching players in this save.</p>'
+ }
+ $('catalog').onclick=e=>{const pick=e.target.closest('[data-id]');if(pick){set(k,pick.dataset.id);$('pop').close();draw()}}
+ $('lookup').oninput=render;render();$('lookup').focus()
+}
+let tradeClubs=[],tradePlayers=[]
+function initTrades(){
+ const {members,clubs}=db.market
+ const owner=members[db.me]?.team??Number(Object.keys(clubs)[0])
+ tradeClubs=[owner,Number(Object.keys(clubs).find(i=>+i!==owner))]
+ tradePlayers=[members[db.me]&&!members[db.me].reason?db.me:null,null]
+}
+function reason(a,b){
+ if(a==null||b==null)return 'Choose a player from each team.'
+ const {members,numbers,affiliates}=db.market,x=members[a],y=members[b]
+ if(!x||!y)return 'Choose a player from each team.'
+ if(x.reason||y.reason)return x.reason||y.reason
+ if(x.team===y.team)return 'Choose two different teams.'
+ if(x.group!==y.group)return 'Match forwards, defensemen or goalies.'
+ if([a,b].includes(db.me)){
+  if(x.line!==y.line)return 'Match your exact lineup spot.'
+  if(affiliates[a===db.me?y.team:x.team]==null)return 'Affiliate unavailable.'
+ }
+ if(x.number!==y.number){
+  for(let [u,v] of [[x,y],[y,x]])if(numbers[v.team].includes(u.number))return '#'+u.number+' is taken on '+db.teams[v.team]+'.'
+ }
+ return ''
+}
+function lineupText(l){return l==='g1'?'Starting goalie':l==='g2'?'Backup goalie':'Line '+l[1]+' · '+l.slice(2).toUpperCase()}
+function tradeSide(i){
+ const {members,clubs}=db.market,t=tradeClubs[i],pl=tradePlayers[i],other=tradePlayers[1-i]
+ const opts=entries(clubs).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>'<option value="'+k+'" '+(+k===t?'selected':'')+(+k===tradeClubs[1-i]?' disabled':'')+'>'+esc(n)+'</option>').join('')
+ let players=entries(members).filter(([k,v])=>v.team===t).map(([k,v])=>[+k,v,v.reason||(other!=null?reason(+k,other):'')]).sort((a,b)=>Number(!!a[2])-Number(!!b[2])||b[1].ovr-a[1].ovr)
+ const cards=players.map(([id,v,blocked])=>'<button class="item '+(pl===id?'on':'')+'" data-player="'+id+'" '+(blocked?'disabled':'')+' onclick="tradePlayers['+i+']='+id+';draw()"><div>'+esc(v.name)+(id===db.me?' (You)':'')+'<span class=note>'+esc(blocked||('#'+v.number+' · '+v.pos+' · '+lineupText(v.line)+' · '+dollars(v.salary)+'/yr · '+v.years+' left'))+'</span></div><b class=push>'+v.ovr+'</b></button>').join('')
+ return '<section class="box tradeSide"><div class=tools>'+shirt(db.teams[t],members[pl]?.number)+'<select aria-label="Team '+(i+1)+'" onchange="tradeClubs['+i+']=+this.value;tradePlayers['+i+']=null;draw()">'+opts+'</select></div><div class=tools><strong>'+esc(members[pl]?.name||'Select a player')+'</strong>'+(pl!=null?btn('Clear','tradePlayers['+i+']=null;draw()','push'):'')+'</div><div class=list>'+cards+'</div></section>'
+}
+function dealSummary(){
+ const [a,b]=tradePlayers.map(i=>db.market.members[i])
+ return [[a,b],[b,a]].map(([x,y])=>'<div class=item><div><strong>'+esc(x.name)+'</strong><span class=note>'+esc(db.teams[x.team])+' → '+esc(db.teams[y.team])+' · #'+x.number+' · '+lineupText(y.line)+'</span></div><b class=push>'+dollars(x.salary)+'/yr · '+x.years+' left</b></div>').join('')+'<p>Annual salary change &nbsp; '+[a,b].map((x,i)=>{const delta=(i?1:-1)*(a.salary-b.salary);return esc(db.teams[x.team])+' '+(delta>0?'+':'')+dollars(delta)}).join(' &nbsp; · &nbsp; ')+'</p>'
+}
+function trades(){
+ const msg=dirty()?'Save or discard other edits first.':reason(...tradePlayers)
+ return box('NHL trade · Experimental','Swap two dressed players of the same position group. They take each other’s line assignments and keep their salaries and numbers. Clear a selection to see other matchups.',
+  (msg?'<div class=hint>'+esc(msg)+'</div>':dealSummary()),'<button class="push main" '+(msg?'disabled':'')+' onclick="reviewTrade()">Review trade</button>')+'<div class=tradeGrid>'+tradeSide(0)+tradeSide(1)+'</div>'
+}
+function reviewTrade(){
+ if(!canWrite())return
+ if(dirty()||reason(...tradePlayers))return
+ modal('Confirm trade · Experimental','<p>'+esc(save.label)+' · '+esc(save.name)+' · '+esc(save.date)+'</p><div class=path>'+esc(folder.path)+'</div>'+dealSummary()+'<p>This swaps roster spots directly. Check cap space and retired numbers in NHL. It does not negotiate, check clauses or add trade history.</p><label><input id=ready type=checkbox> NHL is closed or my career is unloaded at the main menu</label><div class=tools><button class=push onclick="$(\'pop\').close()">Cancel</button><button id=commit class=dark disabled>Back up & trade</button></div>')
+ $('ready').onchange=()=>$('commit').disabled=!$('ready').checked
+ $('commit').onclick=()=>write(null,{trade:[...tradePlayers]})
+}
+
 function draw(){
  if(!db)return
  status();$('nav').innerHTML=Object.keys(tabs).map(t=>btn(t,"focusPlayer=false;go('"+t+"')",t==tab?'on':'')).join('')
@@ -300,21 +440,23 @@ function draw(){
  html+='<div class=sub>'+tabs[tab].map(t=>btn(t,"focusPlayer=false;go('"+tab+"','"+t+"')",t==sub?'on':'')).join('')+'</div>'
  if(sub=='Draft')html+=draftPanel()
  if(sub=='Profile'&&db.picks.length)html+='<div class=tools>'+btn('Draft pick swap', "go('League','Draft')",'dark')+'<span class=quiet>Pre-draft career · Pick ownership only</span></div>'
- if(sub=='Profile')html+=box('Player details','',grid('Bio'))+box('Development','Edit ratings, equipped abilities and career details.','<div class=tools>'+btn('Edit ratings',"go('Ratings')",'dark')+btn('X-Factors',"go('Ratings','X-Factors')")+btn(fields.grade0?'Coach feedback':'Career details',"go('My Pro','Coach & career')")+'</div>')
+ if(sub=='Profile')html+=box('Player details','',grid('Bio'),unitPicker())+box('Development','Edit ratings, equipped abilities and career details.','<div class=tools>'+btn('Edit ratings',"go('Ratings')",'dark')+btn('X-Factors',"go('Ratings','X-Factors')")+btn(fields.grade0?'Coach feedback':'Career details',"go('My Pro','Coach & career')")+'</div>')
  if(sub=='Face scans')html+=faceList()
+ if(sub=='Profile')html+=photoPanel()
+ if(sub=='Trades')html+=trades()
  if(sub=='Appearance')html+=box('Appearance','These are the game’s style numbers. Licensed heads may override them. Check your look in NHL.',grid('Look'))
  if(sub=='Equipment')html+=box(save.pos==='G'?'Goalie equipment':'Skater equipment','Model numbers come from this career. A player name shows who uses that model. Changes use existing game assets.',grid('Gear'))
  if(sub=='Coach & career')html+=box('Career & feedback',fields.grade0?'Enter each coach grade as a percentage, or set all three to 100%. This only changes the career hub display.':'Edit available career values for your skater.',grid('Career'),[0,1,2].every(i=>fields['grade'+i])?btn('All grades 100%','preset({grade0:100,grade1:100,grade2:100})','push dark'):'')
  if(sub=='Coach & career'){
   if(keys('Relationships').length)html+=box('Relationships','10,000 is neutral. Max sets only that relationship to 20,000 (Trusted). Future events can change your score.',keys('Relationships').map(relationshipRow).join(''))
-  html+=box('Contract',esc(db.contract),fields.salary?grid('Contract')+'<p>Experimental. Past earnings stay the same. Check your next paycheck and team cap in NHL.</p>':'')
+  html+=contractPanel()
  }
- if(sub=='Injuries')html+=box('NHL injuries',db.injured.length+' listed. Clearing an injury is experimental. Coaches control lineup changes. Pending decisions and your own injuries stay read-only.',(keys('Injuries').length?grid('Injuries'):'')+db.injured.filter(a=>!a[2]).map(a=>'<p>'+esc(a[0])+' / '+a[1]+' days remaining · Read only</p>').join(''))
+ if(sub=='Injuries')html+=box('NHL injuries · Experimental',db.injured.length+' listed. Clearing an injury is experimental. Coaches control lineup changes. Pending decisions and your own injuries stay read-only.',(keys('Injuries').length?grid('Injuries'):'')+db.injured.filter(a=>!a[2]).map(a=>'<p>'+esc(a[0])+' / '+a[1]+' days remaining · Read only</p>').join(''))
  if(sub=='Attributes')html+=box('Player presets','All 99 sets current and base ratings to 99. Where supported, it also updates progression. Review the changes before saving.', '<div class=tools>'+btn('Save player preset','storePreset()','dark')+(db.presets.length?'<select id=presets>'+db.presets.map(([i,n])=>'<option value="'+esc(i)+'">'+esc(n)+' / '+esc(i.slice(0,15))+'</option>').join('')+'</select>'+btn('Preview preset','readPreset()'):'')+'</div><span class=note>A preset copies saved ratings, abilities, appearance and equipment between careers of the same type. Names, faces and teams stay unchanged.</span>')+ratings()
  if(sub=='X-Factors')html+=box('X-Factors','Pair each ability with a tier. Choose Empty and None together to clear a slot.',grid('Abilities'),'<button id=eliteTiers class="push dark" onclick="red()" '+([0,1,2].some(i=>Number(value(pre+'x'+i))>=0)?'':'disabled')+'>Set equipped to Elite (red)</button>')
  if(sub=='Roster'){
   if(!focusPlayer)html+=box('League roster','Search all '+db.people.length.toLocaleString()+' records. Showing the first 100 matches, with your selected team first.','<div class=tools><input id=search placeholder="Find a player or club" oninput="peopleList(this.value)"></div><div class=list id=players></div>',teams())
-  else html+=box(name(player),'Roster edits affect this player in the selected career only. Renaming a player keeps their existing stats and history.',grid('Bio'),btn('Back to roster',"focusPlayer=false;player=db.me;draw()",'push dark'))+ratings()+box('X-Factors','',grid('Abilities'))+faceList()+box('Appearance','',grid('Look'))+(keys('Gear').length?box('Equipment','',grid('Gear')):'')
+  else html+=box(name(player),'Roster edits affect this player in the selected career only. Renaming a player keeps their existing stats and history.',grid('Bio'),unitPicker()+btn('Back to roster',"focusPlayer=false;player=db.me;draw()",'push dark'))+contractPanel(true)+ratings()+box('X-Factors','',grid('Abilities'))+faceList()+box('Appearance','',grid('Look'))+(keys('Gear').length?box('Equipment','',grid('Gear')):'')
  }
  if(sub=='Lines')html+=lineBoard()
  if(sub=='Tactics')html+=box('Team strategies','Higher values lean toward the second option. Changes apply to the selected club unless you copy them across the league.',grid('Tactics'),teams()+btn('Copy to all teams','copyTeams()'))
@@ -345,20 +487,23 @@ function backupLabel(h){
 }
 function restore(i){if(!dirty())review(db.history[i]);else alert('Save or discard your pending edits first.')}
 function review(backup){
+ if(!canWrite())return
  if(!backup&&!dirty())return
- let body=backup?'<p class=warn>Restore '+backupLabel(backup)+'? All progress after this backup in the selected slot will be rolled back.</p>':'<div class=list>'+entries(changes).map(([k,v])=>{let f=fields[k];return '<div class=item><div>'+esc(f.l)+'<span class=note>'+esc(f.w?f.w+' / '+f.g:f.g)+'</span></div><span class=push>'+desc(f,f.v)+' → '+desc(f,v)+'</span>'+btn('Undo',"undoEdit('"+k+"')")+'</div>'}).join('')+'</div>'
+ let body=backup?'<p class=warn>Restore '+backupLabel(backup)+'? All progress after this backup in the selected slot will be rolled back.</p>':'<div class=list>'+entries(changes).map(([k,v])=>{let f=fields[k];return '<div class=item><div>'+esc(f.l)+'<span class=note>'+esc((f.w?f.w+' / '+f.g:f.g)+(['Contract','Roster contract','Injuries','Commentary'].includes(f.g)?' · Experimental':''))+'</span></div><span class=push>'+desc(f,f.v)+' → '+desc(f,v)+'</span>'+btn('Undo',"undoEdit('"+k+"')")+'</div>'}).join('')+'</div>'
  modal(backup?'Restore career':'Review '+dirty()+(dirty()===1?' edit':' edits'),'<p><b>'+esc(save.label)+' / '+esc(save.name)+' / '+esc(save.date)+'</b></p><div class=path>'+esc(folder.path)+'</div>'+body+'<div class=hint>Save in NHL and return to the main menu before continuing. Use Load after editing.</div><label><input id=ready type=checkbox onchange="$(\'commit\').disabled=!this.checked"> NHL is closed or at the main menu with my career unloaded</label><div class=tools><button class=push onclick="$(\'pop\').close()">Cancel</button><button class=dark disabled id=commit>Back up & '+(backup?'restore':'save')+'</button></div>')
  $('commit').onclick=()=>write(backup)
 }
-async function write(backup){
+async function write(backup,edits=changes){
+ if(!canWrite())return
  $('pop').close();let id=save.id
- let path=await call(backup?'restore':'save',{id,revision:db.revision,edits:changes,backup,confirm:true},'Backing up and verifying your save…')
+ let path=await call(backup?'restore':'save',{id,revision:db.revision,edits,backup,confirm:true},'Backing up and verifying your save…')
  changes={};await scan(null,id)
  modal('Verified and saved','<p>In NHL, choose Be A Pro → Load → <b>'+esc(save.label)+'</b>.</p><small>Previous save</small><p class=path>'+esc(path)+'</p><button class=dark onclick="$(\'pop\').close()">Done</button>')
 }
 window.onbeforeunload=e=>{if(dirty()){e.preventDefault();e.returnValue=true}}
-scan(null,null,true).then(async()=>{
- const pref=await localDesk('preferences')
+localDesk('preferences').then(async pref=>{
+ if(pref.ok)units=pref.data.units
+ await scan(null,null,true)
  if(!pref.ok)return
  $('updates').title='Version '+pref.data.version
  if(pref.data.auto){
