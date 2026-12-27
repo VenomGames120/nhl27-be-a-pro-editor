@@ -44,7 +44,7 @@ jobs:
           $files = (Get-ChildItem dist -File).FullName
           gh release create $env:GITHUB_REF_NAME @files --repo $env:GITHUB_REPOSITORY --draft --verify-tag --generate-notes
   complete-v1:
-    if: github.ref == 'refs/heads/main' && github.event.before == '186b18a42e2efaa360ab505a7e36903259e66396' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event.before == '3ae65831b5e7ae5cb96a66fa37c4ce183e656788' && github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -75,13 +75,17 @@ jobs:
           for f in "$file" "$file.sha256"; do
             old[$f]=$(gh api "$repo/releases/500084736" --jq ".assets[] | select(.name==\"$f\") | .id")
             test -n "${old[$f]}"
-            cp "$f" "verified-$f"
-            gh release upload "$tag" "verified-$f"
+            gh release download "$tag" --pattern "verified-$f"
             asset=$(gh api "$repo/releases/500084736" --jq ".assets[] | select(.name==\"verified-$f\")")
-            test "$(jq -r .digest <<<"$asset")" = "sha256:$(sha256sum "$f" | cut -d' ' -f1)"
+            test "$(jq -r .digest <<<"$asset")" = "sha256:$(sha256sum "verified-$f" | cut -d' ' -f1)"
             new[$f]=$(jq -r .id <<<"$asset")
           done
-          gh api --method PATCH "$repo/git/refs/tags/$tag" -f sha=186b18a42e2efaa360ab505a7e36903259e66396 -F force=false --silent
+          test "${new[$file]}" = 955031173
+          test "${new[$file.sha256]}" = 955031346
+          echo '6b84f32bb924b413552cc50978198272c25b8d63c1981499d108f38548048fe5  verified-NHL27-Be-a-Pro-Editor-1.0.0-windows.zip' | sha256sum -c -
+          echo "$(cut -d' ' -f1 "verified-$file.sha256")  verified-$file" | sha256sum -c -
+          unzip -tq "verified-$file"
+          gh api --method PATCH "$repo/git/refs/tags/$tag" -f sha="$GITHUB_SHA" -F force=false --silent
           rename_asset() {
             gh api --method PATCH "$repo/releases/assets/$1" -f name="$2" --silent
           }
