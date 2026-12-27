@@ -33,7 +33,7 @@ Available controls depend on the save, position and career stage. The editor rea
 
 - **Relationships** — Set Teammates, Management and Brand individually. 10,000 is neutral. Max sets one bar to 20,000, which showed a full Trusted bar in NHL. Future events can change it.
 - **Goalie grades** — Edit Saves, Positioning and Team Play individually or set all three to 100%. This changes the hub display only.
-- **Measurements** — Use **Units** in My Pro → Profile or in a roster player’s details. Choose Imperial (feet, inches and pounds) or Metric (centimetres and kilograms). The editor remembers your choice. NHL stores whole inches and pounds, so the metric menu shows the equivalent values to one decimal place. Switching units leaves your save unchanged.
+- **Measurements** — Use **Units** in My Pro → Profile or in a roster player’s details. Choose Imperial (feet, inches and pounds) or Metric (centimetres and kilograms). Type a height like `6'1` or choose one from the dropdown. The editor remembers your choice of units. NHL stores whole inches and pounds, so the metric menu shows the equivalent values to one decimal place. Switching units leaves your save unchanged.
 - **Player card** — Search by name or ID on My Pro → Profile to use an existing photo. The photo, face scan and commentary name are separate choices.
 - **Face scans** — Choose hair and facial hair in NHL first. Licensed heads can change the available styles. Restore first saved face uses the earliest matching editor backup. The editor includes no game textures or face scans.
 - **Ratings and lines** — All 99 also updates progression where supported. NHL can recalculate ratings, change lines and scratch players.

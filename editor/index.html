@@ -72,6 +72,63 @@ nav button{font-size:11px;letter-spacing:0}.sub button{letter-spacing:0}.item{ga
 #lookup{margin:10px 0;width:100%}#catalog span{color:#a8bdd3}
 @media(max-width:850px){.tradeGrid{grid-template-columns:minmax(0,1fr)}.tradeSide .list{max-height:31vh}}
 #watchNotice[hidden]{display:none}#watchNotice{margin:10px auto 0}
+body{background:radial-gradient(ellipse at 64% 0,#102136,transparent 56%),#070e18;background-attachment:fixed;--gray:#abbdd0}
+header .row:not(.pickers){height:62px}
+nav button{font-size:14px;padding:9px 5px 12px;letter-spacing:.6px}
+nav .on{color:white;border-color:#ff425d}
+main.wrap{padding-top:16px}
+.box,dialog{background:#0e1928;border-color:#233549;border-radius:8px}
+.box{padding:18px 22px}
+dialog h2,.box h2{font-size:19px;font-style:normal;letter-spacing:.1px;text-transform:none}
+.hero{border-radius:8px;min-height:120px;padding:16px 26px;background:linear-gradient(110deg,#0e1d30 40%,#162d46)}
+.hero .shirt img{width:108px;height:100px}
+.hero .big{font-size:46px}
+.hero h1{font-size:34px;letter-spacing:.1px}
+.hero .shirt{margin:-10px 0}
+.sub{gap:4px;border:none;background:transparent;margin:14px 0 12px;max-width:100%}
+.sub button,.dark{letter-spacing:.1px;text-transform:none;font-size:14px}
+.sub button{padding:10px 15px;border-radius:5px}
+.sub button.on{background:#203852;box-shadow:none;color:#fff;border-radius:5px}
+.sub button:hover{background:#162a40}
+.tools button,.sub button,.cell input,.cell select{min-height:37px}
+.cell input,.cell select{background-color:#081323;border:1px solid #334964;color:#f1f6fd;border-radius:5px}
+.cell input:hover,.cell select:hover{border-color:#6591b4}
+.cell input,.cell select,.item{font-size:14px}
+.cell{border-color:#233247;min-height:60px}
+.cell.changed{border-radius:5px}
+#review:enabled,.main:enabled{background:#61e4b4;color:#041d20}
+#review:enabled:hover,.main:enabled:hover{background:#93f8d2}
+.unitSwitch{display:flex;align-items:center;gap:2px;margin-left:auto;padding:3px;border-radius:6px;background:#071120;border:1px solid #2b4058}
+.unitSwitch button{min-height:30px;padding:6px 14px;color:#a8bdd2;font-size:13px}
+.unitSwitch [aria-pressed=true]{background:#284963;color:white}
+.details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 22px;margin:5px 0 6px}
+.details .cell{min-width:0;min-height:0;border:none;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;gap:7px;font-size:13px;color:#bbcede}
+.details .cell>span:first-child{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px}
+.details .cell input,.details .cell input[type=text],.details .cell select,.details .cell .heightEntry{width:100%;max-width:none;font-weight:500;font-size:15px;text-align:left;min-width:0}
+.details .cell input,.details .cell select{padding:9px 11px;min-height:40px}
+.details .cell.changed{background:none;box-shadow:none;color:#6af1bc}
+.details .cell.changed :is(input,select){border-color:#37c398;background-color:#0e282d}
+.details .heightEntry{position:relative;display:flex;align-items:center}
+.details .heightEntry input[type=text]{padding-right:38px}
+.details .heightEntry select{position:absolute;right:0;top:0;opacity:0;width:39px;cursor:pointer}
+.details .heightEntry:focus-within{outline:2px solid #74cdff;outline-offset:1px;border-radius:5px}
+.details .heightEntry input:focus{outline:none}
+.details .heightEntry::after{content:"";position:absolute;right:10px;top:15px;pointer-events:none;width:5px;height:5px;border-right:2px solid #cfdeef;border-bottom:2px solid #cfdeef;transform:rotate(45deg)}
+.heightEntry option{color:#fff;background:#132439}
+.heightEntry input:invalid{border-color:#ff9866}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.extras .box{margin:0;display:flex;flex-direction:column}
+.extras .tools{margin:0;gap:8px}.extras .tools:last-child{margin-top:auto}.extras b{margin-right:auto}
+.extras p{font-size:14px;line-height:1.45}
+.shortcuts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.shortcuts button{color:#b5d9fa;background:#0f1f31;border:1px solid #243c54;padding:8px 12px}
+.shortcuts button:hover{background:#18324d}
+#pop .path{padding:10px 12px;background:#081321;border-radius:4px}
+#pop:has(#chooseRoot) .list{max-height:48vh}
+#pop .item.on{box-shadow:inset 3px 0 #5bd9b4}
+@media(max-width:1000px){.details{grid-template-columns:repeat(3,minmax(0,1fr))}.extras{grid-template-columns:1fr}.extras .tools{gap:6px}.hero h1{font-size:28px}.details .note{display:none}}
+@media(max-width:720px){.details{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{min-height:96px;padding:16px;gap:8px}.hero h1{font-size:23px}.hero .big{font-size:30px}.hero .shirt img{width:66px;height:70px}.box{padding:15px}.sub button{padding:9px 11px;font-size:13px}.unitSwitch button{padding:5px 9px}.sub{gap:1px}.sub button.on{box-shadow:inset 0 -2px #79bfff}.shortcuts button{font-size:12px}nav{justify-content:space-between;gap:4px}nav button{font-size:12px}.brand{display:none}header .row:not(.pickers){height:54px}footer{min-height:60px}main.wrap{padding-bottom:95px}}
+@media(max-width:480px){.hero .shirt{display:none}.details{gap:12px 8px}.box h2{font-size:17px}.unitSwitch button{font-size:12px;padding:5px 7px}.unitSwitch{margin-left:0}.hero h1{font-size:20px}.tools{gap:7px}.extras .tools b{width:100%}nav button{font-size:11px;padding-inline:2px}.details .cell select{padding:6px}#status{display:none}footer.wrap{justify-content:space-between}}
 </style>
 <header><div class=wrap><div class=row><div class=brand>NHL 27 <em>Be a Pro Editor</em></div><div class="row pickers"><button onclick="library()" id=slot>Choose career ▾</button><button id=refresh title="Reload the most recently written regular save (F5)" onclick="refreshLatest()">&#8635; Refresh</button></div><button onclick="review()" id=review class=main disabled>Review edits</button></div><nav id=nav></nav></div></header>
 <aside class="wrap hint" id=watchNotice role=status hidden></aside><main class=wrap id=content></main><div class=foot><footer class=wrap><i class=dot></i><span id=status role=status>Local files only</span><button id=findField title="Search this career (Ctrl+K)" onclick="findField()" disabled>Find</button><button class=push onclick="discard()" id=reset disabled>Discard edits</button><button id=updates onclick="updatesPanel()">Updates</button></footer></div>
@@ -144,12 +201,16 @@ async function watchFolder(){
 }
 setInterval(watchFolder,4000)
 function library(){if(!folder)return;
- modal('Career library','<div class=tools><button class=dark id=chooseRoot onclick="scan(\'pick\')">Choose save folder…</button><button class=push onclick="scan()">Rescan</button></div><div class=path>'+esc(folder.path||'Select Faceoff, _SaveData, PPSA34063 or a slot folder')+'</div><p>Choose a folder once. The editor remembers it and watches for changes while open. Regular saves are sorted by career date.</p><div class=list>'+ (folder.slots.map((s,i)=>'<button class="item '+(s.id==save?.id?'on':'')+'" onclick="openSlot(\''+s.id+'\')"><b>'+esc(s.label)+'</b><div>'+esc(s.name)+' · '+esc(s.pos)+'<span class=note>'+esc(s.team)+'</span></div><span class=push>'+esc(s.date)+'</span></button>').join('')||'<p>No regular saves here. Browse to your save folder.</p>')+'</div>'+(folder.skip.length?'<p>Unreadable slots · '+esc(folder.skip.join(', '))+'</p>':''))
+ if(!folder.path){
+  modal('Open your career','<p>Choose the folder where NHL 27 saves your careers. You only need to do this once.</p><div class=path>_SaveData &nbsp; / &nbsp; PPSA34063</div><p>Look for folders named BeAPro0, BeAPro1 and so on. You can also select the game installation folder.</p><div class=tools>'+btn('Choose save folder…',"scan('pick')",'main').replace('<button ','<button id=chooseRoot ')+'</div>')
+  return
+ }
+ modal('Career library','<div class=tools><button class=dark id=chooseRoot onclick="scan(\'pick\')">Choose save folder…</button><button class=push onclick="scan()">Rescan</button></div><div class=path>'+esc(folder.path||'Select Faceoff, _SaveData, PPSA34063 or a slot folder')+'</div><p>Select a career to edit. The newest in-game date is listed first.</p><div class=list>'+ (folder.slots.map((s,i)=>'<button class="item '+(s.id==save?.id?'on':'')+'" onclick="openSlot(\''+s.id+'\')"><b>'+esc(s.label)+'</b><div>'+esc(s.name)+' · '+esc(s.pos)+'<span class=note>'+esc(s.team)+'</span></div><span class=push>'+esc(s.date)+'</span></button>').join('')||'<p>No regular saves here. Browse to your save folder.</p>')+'</div>'+(folder.skip.length?'<p>Unreadable slots · '+esc(folder.skip.join(', '))+'</p>':''))
 }
 async function scan(source,selected,first=false){
  if(dirty()&&!confirm('Rescanning clears pending edits. Continue?'))return
  let next=await call('scan',source,'Scanning careers…');if(next.cancelled)return
- watchState();$('pop').close();folder=next;db=save=null;changes={};fields={};$('content').innerHTML='<section class="empty box"><small>CAREER LIBRARY</small><h1>Choose your career</h1><p>Start with the folder that holds your Be A Pro saves. You can also select your Faceoff folder.</p><button class=main onclick="library()">Open library</button></section>';$('slot').textContent='Choose career ▾';$('nav').innerHTML='';status()
+ watchState();$('pop').close();folder=next;db=save=null;changes={};fields={};$('content').innerHTML='<section class="empty box"><small>CAREER LIBRARY</small><h1>Choose your career</h1><p>Link your save folder to see available careers.</p><button class=main onclick="library()">Open library</button></section>';$('slot').textContent='Choose career ▾';$('nav').innerHTML='';status()
  let i=folder.slots.findIndex(s=>s.id===selected)
  if(i>=0||first&&folder.slots.length&&!folder.skip.length&&folder.slots.filter(x=>x.stamp===Math.max(...folder.slots.map(y=>y.stamp))).length===1)await load(i>=0?i:folder.slots.reduce((a,b,j)=>b.stamp>folder.slots[a].stamp?j:a,0));else library()
 }
@@ -174,27 +235,54 @@ function showCareer(s,loaded){
 }
 function go(t,s=tabs[t][0]){selectedSpot=null;if(s=="Lines")unitView="Forwards";tab=t;sub=s;query='';if(t!='League'||s!='Roster')player=db.me;draw();scrollTo(0,0)}
 function set(k,x){if(/^p\d+\.[rb]\d+$/.test(k)&&Number(x)!=99)delete changes[k.split('.')[0]+'.boost'];if(String(x)===String(fields[k].v))delete changes[k];else changes[k]=x;status()}
-function update(el){let k=el.dataset.k;if(!el.checkValidity()){el.reportValidity();el.value=value(k);return}set(k,(el.type==='number'||measure(fields[k],0))?Number(el.value):el.value);let group=el.closest('.cell');if(group)group.classList.toggle('changed',[...group.querySelectorAll('[data-k]')].some(x=>x.dataset.k in changes));if(k.endsWith('.jersey')&&$('jerseyNo'))$('jerseyNo').textContent=el.value;if(k.endsWith('.jersey'))showShirts();if(k.endsWith('.r0')&&$('overall'))$('overall').textContent=el.value;if(k.startsWith('rel')){let row=el.closest('.relation'),bar=row.querySelector('i'),pct=(Number(value(k))-10000)/200;row.classList.toggle('changed',k in changes);bar.style.left=Math.min(50,50+pct)+'%';bar.style.width=Math.abs(pct)+'%';bar.classList.toggle('low',pct<0);row.querySelector('button').disabled=pct===50}if($('contractSummary')&&(k.endsWith('salary')||k.endsWith('term'))){let c=k.replace(/(salary|term)$/,'');$('contractSummary').innerHTML=contractSummary(c+'salary',c+'term')}if(sub==='X-Factors'){let button=$('eliteTiers');if(button)button.disabled=![0,1,2].some(i=>Number(value('p'+player+'.x'+i))>=0)}}
+function update(el){let k=el.dataset.k;if(!el.checkValidity()){el.reportValidity();el.value=value(k);return}set(k,(el.type==='number'||fields[k].l==='Birth month'||measure(fields[k],0))?Number(el.value):el.value);let group=el.closest('.cell');if(group)group.classList.toggle('changed',[...group.querySelectorAll('[data-k]')].some(x=>x.dataset.k in changes));if(k.endsWith('.jersey')&&$('jerseyNo'))$('jerseyNo').textContent=el.value;if(k.endsWith('.jersey'))showShirts();if(k.endsWith('.r0')&&$('overall'))$('overall').textContent=el.value;if(k.startsWith('rel')){let row=el.closest('.relation'),bar=row.querySelector('i'),pct=(Number(value(k))-10000)/200;row.classList.toggle('changed',k in changes);bar.style.left=Math.min(50,50+pct)+'%';bar.style.width=Math.abs(pct)+'%';bar.classList.toggle('low',pct<0);row.querySelector('button').disabled=pct===50}if($('contractSummary')&&(k.endsWith('salary')||k.endsWith('term'))){let c=k.replace(/(salary|term)$/,'');$('contractSummary').innerHTML=contractSummary(c+'salary',c+'term')}if(sub==='X-Factors'){let button=$('eliteTiers');if(button)button.disabled=![0,1,2].some(i=>Number(value('p'+player+'.x'+i))>=0)}}
 let units='imperial'
 function measure(f,n){
  if(f.g!=='Bio')return ''
- if(f.l==='Height')return units==='metric'?(n*2.54).toFixed(1)+' cm':Math.floor(n/12)+' ft '+(n%12)+' in'
+ if(f.l==='Height')return units==='metric'?(n*2.54).toFixed(1)+' cm':Math.floor(n/12)+"′"+(n%12)+"″"
  if(f.l==='Weight')return units==='metric'?(n*0.45359237).toFixed(1)+' kg':n+' lb'
  return ''
 }
 function unitPicker(){
- return '<label class="push row">Units <select aria-label="Measurement system" onchange="changeUnits(this)"><option value="imperial" '+(units==='imperial'?'selected':'')+'>Imperial · ft / lb</option><option value="metric" '+(units==='metric'?'selected':'')+'>Metric · cm / kg</option></select></label>'
+ return '<div class="unitSwitch" role="group" aria-label="Measurement system">'+['imperial','metric'].map(u=>'<button aria-pressed="'+(units===u)+'" value="'+u+'" onclick="changeUnits(this)">'+(u==='metric'?'Metric':'Imperial')+'</button>').join('')+'</div>'
 }
 async function changeUnits(el){
- try{units=await call('measure',el.value,'Saving display preference…');draw()}
- finally{el.value=units}
+ if(units===el.value)return
+ units=await call('measure',el.value,'Saving display preference…')
+ draw()
+}
+function details(){
+ const order=['297','285','287','377','242','241','244','jersey']
+ const bio=keys('Bio'),priority=k=>{const i=order.indexOf(k.split('.')[1]);return i<0?10:i}
+ const rows=bio.sort((a,b)=>priority(a)-priority(b)).map(cell)
+ return '<div class=details>'+rows.join('')+'</div>'
+}
+function changeHeight(el){
+ const k=el.dataset.k,f=fields[k],m=el.value.trim().match(/^(\d)\s*(?:['’‘′]|ft)\s*(\d{1,2})\s*(?:["”″]|in)?$/i)
+ const n=m?Number(m[1])*12+Number(m[2]):-1
+ if(!m||Number(m[2])>11||n<f.d[0]||n>f.d[1]){
+  el.value=measure(f,value(k))
+  el.setCustomValidity("Use feet and inches from 5′0″ to 7′0″. Example 6′1″. The previous height was kept.")
+  el.reportValidity()
+  return
+ }
+ el.setCustomValidity('')
+ set(k,n)
+ el.value=measure(f,n)
+ el.nextElementSibling.value=String(n)
+ el.closest('.cell').classList.toggle('changed',k in changes)
 }
 function control(k){
  let f=fields[k],d=f.d,v=value(k),a=' required aria-label="'+esc((['Ratings','Base ratings'].includes(f.g)?(f.g==='Ratings'?'Current ':'Base '):'')+f.l)+'" data-k="'+k+'" onchange="update(this)" '
  if(measure(f,v)){
   const choices=Array.from({length:d[1]-d[0]+1},(_,j)=>d[0]+j)
+  if(units==='imperial'&&f.l==='Height'){
+   const opts=choices.map(n=>'<option value="'+n+'" '+(n==v?'selected':'')+'>'+measure(f,n)+'</option>').join('')
+   return '<span class="heightEntry"><input type="text" autocomplete="off" aria-label="Height" title="Type feet and inches, e.g. 6′1″" data-k="'+k+'" value="'+measure(f,v)+'" onfocus="this.select()" oninput="this.setCustomValidity(&quot;&quot;)" onchange="changeHeight(this)" onkeydown="if(event.key===&quot;Enter&quot;)this.blur()"><select aria-label="Choose height" title="Choose height" onchange="const el=this.previousElementSibling;el.value=this.selectedOptions[0].text;changeHeight(el)">'+opts+'</select></span>'
+  }
   return '<select '+a+'>'+choices.map(n=>'<option value="'+n+'" '+(n==v?'selected':'')+'>'+measure(f,n)+'</option>').join('')+'</select>'
  }
+ if(f.g==='Bio'&&f.l==='Birth month')return '<select '+a+'>'+['January','February','March','April','May','June','July','August','September','October','November','December'].map((m,i)=>'<option value="'+(i+1)+'" '+(i+1==v?'selected':'')+'>'+m+'</option>').join('')+'</select>'
  if(d==='text')return '<input type=text maxlength=24 '+a+' value="'+esc(v)+'">'
  if(Array.isArray(d))return '<input type=number '+a+' min="'+d[0]+'" max="'+d[1]+'" step="'+(d[2]||1)+'" value="'+esc(v)+'">'
  return '<select '+a+'>'+entries(d).map(([i,n])=>'<option value="'+esc(i)+'" '+(i==v?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
@@ -237,7 +325,7 @@ function findField(){
  render();input.focus()
 }
 window.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'&&db){e.preventDefault();findField()}})
-function cell(k){let f=fields[k];return '<label class="cell '+(k in changes?'changed':'')+'"><span>'+esc(f.l)+(f.n?'<span class=note>'+esc(f.n)+'</span>':'')+'</span>'+control(k)+'</label>'}
+function cell(k){let f=fields[k];return '<label class="cell '+(k in changes?'changed':'')+'"><span>'+esc(f.l==='Weight'?(units==='imperial'?'Weight (lb)':'Weight (kg)'):f.l==='Height'?(units==='imperial'?'Height (ft / in)':'Height (cm)'):f.l)+(f.n?'<span class=note>'+esc(f.n)+'</span>':'')+'</span>'+control(k)+'</label>'}
 function keys(g){return Object.keys(fields).filter(k=>fields[k].g===g&&(!k.startsWith('p')||k.startsWith('p'+player+'.'))&&(!['Lines','Tactics'].includes(g)||fields[k].w===(g=='Lines'?lineTeam:team)))}
 function grid(g){let a=keys(g);if(g=='Abilities')a.sort((k,l)=>+k.at(-1)%3- +l.at(-1)%3);if(g=='Lines')a.sort((x,y)=>Number(fields[y].l.includes('(You)'))-Number(fields[x].l.includes('(You)'))||Number(y.startsWith('letter'))-Number(x.startsWith('letter'))||x.localeCompare(y));return '<div class=grid>'+ (a.map(cell).join('')||'<p>No compatible fields in this save.</p>')+'</div>'}
 function btn(label,fn,cls=''){return '<button class="'+cls+'" onclick="'+esc(fn)+'">'+esc(label)+'</button>'}
@@ -370,7 +458,7 @@ function photoPanel(){
  return ['portrait','audio'].map(kind=>{
   const k=pre+kind,f=fields[k];if(!f)return ''
   const audio=kind==='audio'
-  return box(audio?'Commentary name · Experimental':'Player card photo',audio?'Choose an existing player’s audio ID. The ID saves correctly, but the announcers may still use your number or skip the name.':'Choose a player whose existing photo you want on the card. Your name, face model and ratings stay the same.',
+  return box(audio?'Commentary name · Experimental':'Player card photo',audio?'Choose a recorded name. Announcers may still use your number or skip the name.':'Use an existing photo on your player card. Your face and ratings stay the same.',
    '<div class=tools><b>'+desc(f,value(k))+' · ID '+esc(value(k))+'</b>'+btn('Choose player',"openCatalog('"+kind+"')",'dark')+btn('Default',"set('"+k+"','0');draw()")+(k in changes?btn('Undo',"set('"+k+"',fields['"+k+"'].v);draw()"):'')+'</div>')
  }).join('')
 }
@@ -439,10 +527,13 @@ function draw(){
  let html=tab==='My Pro'?hero():'',pre='p'+player+'.'
  html+='<div class=sub>'+tabs[tab].map(t=>btn(t,"focusPlayer=false;go('"+tab+"','"+t+"')",t==sub?'on':'')).join('')+'</div>'
  if(sub=='Draft')html+=draftPanel()
- if(sub=='Profile'&&db.picks.length)html+='<div class=tools>'+btn('Draft pick swap', "go('League','Draft')",'dark')+'<span class=quiet>Pre-draft career · Pick ownership only</span></div>'
- if(sub=='Profile')html+=box('Player details','',grid('Bio'),unitPicker())+box('Development','Edit ratings, equipped abilities and career details.','<div class=tools>'+btn('Edit ratings',"go('Ratings')",'dark')+btn('X-Factors',"go('Ratings','X-Factors')")+btn(fields.grade0?'Coach feedback':'Career details',"go('My Pro','Coach & career')")+'</div>')
+ if(sub=='Profile'){
+  html+=box('Player details','',details(),unitPicker())
+  html+='<div class="extras">'+photoPanel()+'</div>'
+  html+='<div class="shortcuts">'+btn('Edit ratings',"go('Ratings')")+btn('X-Factors',"go('Ratings','X-Factors')")+btn(fields.grade0?'Coach feedback':'Career details',"go('My Pro','Coach & career')")+(db.picks.length?btn('Draft pick swap',"go('League','Draft')"):'')+'</div>'
+ }
  if(sub=='Face scans')html+=faceList()
- if(sub=='Profile')html+=photoPanel()
+
  if(sub=='Trades')html+=trades()
  if(sub=='Appearance')html+=box('Appearance','These are the game’s style numbers. Licensed heads may override them. Check your look in NHL.',grid('Look'))
  if(sub=='Equipment')html+=box(save.pos==='G'?'Goalie equipment':'Skater equipment','Model numbers come from this career. A player name shows who uses that model. Changes use existing game assets.',grid('Gear'))
@@ -456,7 +547,7 @@ function draw(){
  if(sub=='X-Factors')html+=box('X-Factors','Pair each ability with a tier. Choose Empty and None together to clear a slot.',grid('Abilities'),'<button id=eliteTiers class="push dark" onclick="red()" '+([0,1,2].some(i=>Number(value(pre+'x'+i))>=0)?'':'disabled')+'>Set equipped to Elite (red)</button>')
  if(sub=='Roster'){
   if(!focusPlayer)html+=box('League roster','Search all '+db.people.length.toLocaleString()+' records. Showing the first 100 matches, with your selected team first.','<div class=tools><input id=search placeholder="Find a player or club" oninput="peopleList(this.value)"></div><div class=list id=players></div>',teams())
-  else html+=box(name(player),'Roster edits affect this player in the selected career only. Renaming a player keeps their existing stats and history.',grid('Bio'),unitPicker()+btn('Back to roster',"focusPlayer=false;player=db.me;draw()",'push dark'))+contractPanel(true)+ratings()+box('X-Factors','',grid('Abilities'))+faceList()+box('Appearance','',grid('Look'))+(keys('Gear').length?box('Equipment','',grid('Gear')):'')
+  else html+=box(name(player),'Roster edits affect this player in the selected career only. Renaming a player keeps their existing stats and history.',details(),unitPicker()+btn('Back to roster',"focusPlayer=false;player=db.me;draw()",'push dark'))+contractPanel(true)+ratings()+box('X-Factors','',grid('Abilities'))+faceList()+box('Appearance','',grid('Look'))+(keys('Gear').length?box('Equipment','',grid('Gear')):'')
  }
  if(sub=='Lines')html+=lineBoard()
  if(sub=='Tactics')html+=box('Team strategies','Higher values lean toward the second option. Changes apply to the selected club unless you copy them across the league.',grid('Tactics'),teams()+btn('Copy to all teams','copyTeams()'))
